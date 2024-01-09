@@ -73,27 +73,6 @@
             <groupId>cn.source</groupId>
             <artifactId>source-generator</artifactId>
         </dependency>
-
-        <!-- cms-->
-        <dependency>
-            <groupId>cn.source</groupId>
-            <artifactId>source-cms</artifactId>
-        </dependency>
-        <!-- 租房-->
-        <dependency>
-            <groupId>cn.source</groupId>
-            <artifactId>source-house</artifactId>
-        </dependency>
-        <!-- 即时通讯-->
-        <dependency>
-            <groupId>cn.source</groupId>
-            <artifactId>source-im</artifactId>
-        </dependency>
-        <!-- 购物-->
-        <dependency>
-            <groupId>cn.source</groupId>
-            <artifactId>source-mall</artifactId>
-        </dependency>
     </dependencies>
 
     <build>
