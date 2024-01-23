@@ -39,8 +39,8 @@ public class SwaggerConfig
     private boolean enabled;
 
     /** 设置请求的统一前缀 */
-    @Value("${swagger.pathMapping}")
-    private String pathMapping;
+    /*@Value("${swagger.pathMapping}")
+    private String pathMapping;*/
 
     /**
      * 创建API
@@ -56,16 +56,18 @@ public class SwaggerConfig
                 // 设置哪些接口暴露给Swagger展示
                 .select()
                 // 扫描所有有注解的api，用这种方式更灵活
-                .apis(RequestHandlerSelectors.withMethodAnnotation(ApiOperation.class))
+               // .apis(RequestHandlerSelectors.withMethodAnnotation(ApiOperation.class))
                 // 扫描指定包中的swagger注解
-                // .apis(RequestHandlerSelectors.basePackage("cn.source.project.tool.swagger"))
-                // 扫描所有 .apis(RequestHandlerSelectors.any())
+                //.apis(RequestHandlerSelectors.basePackage("cn.source.project.tool.swagger"))
+                .apis(RequestHandlerSelectors.basePackage("cn.source"))
+                // 扫描所有
+                //.apis(RequestHandlerSelectors.any())
                 .paths(PathSelectors.any())
-                .build()
+                .build();
                 /* 设置安全模式，swagger可以设置访问token */
-                .securitySchemes(securitySchemes())
-                .securityContexts(securityContexts())
-                .pathMapping(pathMapping);
+                //.securitySchemes(securitySchemes())
+                //.securityContexts(securityContexts())
+                //.pathMapping(pathMapping);
     }
 
     /**

@@ -15,7 +15,7 @@ import cn.source.common.core.controller.BaseController;
 @RequestMapping("/tool/swagger")
 public class SwaggerController extends BaseController
 {
-    @PreAuthorize("@ss.hasPermi('tool:swagger:view')")
+    //@PreAuthorize("@ss.hasPermi('tool:swagger:view')")
     @GetMapping()
     public String index()
     {
