@@ -1,6 +1,6 @@
 package cn.source.workflow.mapper;
 
-import cn.source.common.mybatiesplus.BaseMapperPlus;
+import cn.source.common.mybatiesplus.mapper.MybatiesPlusBaseMapper;
 import cn.source.workflow.domain.WfCopy;
 import cn.source.workflow.domain.vo.WfCopyVo;
 import org.springframework.stereotype.Repository;
@@ -12,6 +12,6 @@ import org.springframework.stereotype.Repository;
  * @date 2022-05-19
  */
 @Repository
-public interface WfCopyMapper extends BaseMapperPlus<WfCopyMapper, WfCopy, WfCopyVo> {
+public interface WfCopyMapperBaseMapper extends MybatiesPlusBaseMapper<WfCopyMapperBaseMapper, WfCopy, WfCopyVo> {
 
 }

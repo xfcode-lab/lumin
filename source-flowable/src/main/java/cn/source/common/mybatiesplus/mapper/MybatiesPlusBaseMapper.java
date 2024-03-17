@@ -1,7 +1,8 @@
-package cn.source.common.mybatiesplus;
+package cn.source.common.mybatiesplus.mapper;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
+import cn.source.common.mybatiesplus.BeanCopyUtils;
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
@@ -26,21 +27,20 @@ import java.util.Map;
  * @author Lion Li
  * @since 2021-05-13
  */
-@SuppressWarnings("unchecked")
-public interface BaseMapperPlus<M, T, V> extends BaseMapper<T> {
+public interface MybatiesPlusBaseMapper<M, T, V> extends BaseMapper<T> {
 
-    Log log = LogFactory.getLog(BaseMapperPlus.class);
+    Log log = LogFactory.getLog(MybatiesPlusBaseMapper.class);
 
     default Class<V> currentVoClass() {
-        return (Class<V>) ReflectionKit.getSuperClassGenericType(this.getClass(), BaseMapperPlus.class, 2);
+        return (Class<V>) ReflectionKit.getSuperClassGenericType(this.getClass(), MybatiesPlusBaseMapper.class, 2);
     }
 
     default Class<T> currentModelClass() {
-        return (Class<T>) ReflectionKit.getSuperClassGenericType(this.getClass(), BaseMapperPlus.class, 1);
+        return (Class<T>) ReflectionKit.getSuperClassGenericType(this.getClass(), MybatiesPlusBaseMapper.class, 1);
     }
 
     default Class<M> currentMapperClass() {
-        return (Class<M>) ReflectionKit.getSuperClassGenericType(this.getClass(), BaseMapperPlus.class, 0);
+        return (Class<M>) ReflectionKit.getSuperClassGenericType(this.getClass(), MybatiesPlusBaseMapper.class, 0);
     }
 
     default List<T> selectList() {

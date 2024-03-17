@@ -12,7 +12,7 @@ import cn.source.flowable.core.domain.ProcessQuery;
 import cn.source.flowable.utils.ProcessUtils;
 import cn.source.workflow.domain.WfDeployForm;
 import cn.source.workflow.domain.vo.WfDeployVo;
-import cn.source.workflow.mapper.WfDeployFormMapper;
+import cn.source.workflow.mapper.WfDeployFormMapperBaseMapper;
 import lombok.RequiredArgsConstructor;
 import org.flowable.common.engine.impl.db.SuspensionState;
 import org.flowable.engine.RepositoryService;
@@ -36,7 +36,7 @@ import java.util.stream.Collectors;
 public class WfDeployServiceImpl implements IWfDeployService {
 
     private final RepositoryService repositoryService;
-    private final WfDeployFormMapper deployFormMapper;
+    private final WfDeployFormMapperBaseMapper deployFormMapper;
 
     @Override
     public TableDataInfo<WfDeployVo> queryPageList(ProcessQuery processQuery, PageQuery pageQuery) {

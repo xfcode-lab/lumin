@@ -13,7 +13,7 @@ import cn.source.common.mybatiesplus.TableDataWrapper;
 import cn.source.workflow.domain.WfForm;
 import cn.source.workflow.domain.bo.WfFormBo;
 import cn.source.workflow.domain.vo.WfFormVo;
-import cn.source.workflow.mapper.WfFormMapper;
+import cn.source.workflow.mapper.WfFormMapperBaseMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -31,7 +31,7 @@ import java.util.Map;
 @Service
 public class WfFormServiceImpl implements IWfFormService {
 
-    private final WfFormMapper baseMapper;
+    private final WfFormMapperBaseMapper baseMapper;
 
     /**
      * 查询流程表单

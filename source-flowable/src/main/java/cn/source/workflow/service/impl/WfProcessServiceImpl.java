@@ -37,7 +37,7 @@ import cn.source.common.core.page.TableDataInfo;
 import cn.source.common.exception.ServiceException;
 import cn.source.common.utils.DateUtils;
 import cn.source.common.utils.StringUtils;
-import cn.source.workflow.mapper.WfDeployFormMapper;
+import cn.source.workflow.mapper.WfDeployFormMapperBaseMapper;
 import lombok.RequiredArgsConstructor;
 import org.flowable.bpmn.constants.BpmnXMLConstants;
 import org.flowable.bpmn.model.Process;
@@ -76,7 +76,7 @@ public class WfProcessServiceImpl extends FlowServiceFactory implements IWfProce
     private final ISysUserService userService;
     private final ISysRoleService roleService;
     private final ISysDeptService deptService;
-    private final WfDeployFormMapper deployFormMapper;
+    private final WfDeployFormMapperBaseMapper deployFormMapper;
 
     /**
      * 流程定义列表

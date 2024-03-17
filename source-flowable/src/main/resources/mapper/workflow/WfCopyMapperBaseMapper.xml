@@ -2,7 +2,7 @@
 <!DOCTYPE mapper
 PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="cn.source.workflow.mapper.WfCopyMapper">
+<mapper namespace="cn.source.workflow.mapper.WfCopyMapperBaseMapper">
 
     <resultMap type="cn.source.workflow.domain.WfCopy" id="WfCopyResult">
         <result property="copyId" column="copy_id"/>

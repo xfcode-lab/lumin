@@ -13,7 +13,7 @@ import cn.source.workflow.domain.WfCopy;
 import cn.source.workflow.domain.bo.WfCopyBo;
 import cn.source.workflow.domain.bo.WfTaskBo;
 import cn.source.workflow.domain.vo.WfCopyVo;
-import cn.source.workflow.mapper.WfCopyMapper;
+import cn.source.workflow.mapper.WfCopyMapperBaseMapper;
 import lombok.RequiredArgsConstructor;
 import org.flowable.engine.HistoryService;
 import org.flowable.engine.history.HistoricProcessInstance;
@@ -33,7 +33,7 @@ import java.util.Map;
 @Service
 public class WfCopyServiceImpl implements IWfCopyService {
 
-    private final WfCopyMapper baseMapper;
+    private final WfCopyMapperBaseMapper baseMapper;
 
     private final HistoryService historyService;
 

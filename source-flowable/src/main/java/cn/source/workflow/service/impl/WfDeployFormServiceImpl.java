@@ -13,8 +13,8 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import cn.source.common.exception.ServiceException;
 import cn.source.common.utils.StringUtils;
 import cn.source.workflow.domain.vo.WfFormVo;
-import cn.source.workflow.mapper.WfDeployFormMapper;
-import cn.source.workflow.mapper.WfFormMapper;
+import cn.source.workflow.mapper.WfDeployFormMapperBaseMapper;
+import cn.source.workflow.mapper.WfFormMapperBaseMapper;
 import lombok.RequiredArgsConstructor;
 import org.flowable.bpmn.model.BpmnModel;
 import org.flowable.bpmn.model.FlowNode;
@@ -37,9 +37,9 @@ import java.util.List;
 @Service
 public class WfDeployFormServiceImpl implements IWfDeployFormService {
 
-    private final WfDeployFormMapper baseMapper;
+    private final WfDeployFormMapperBaseMapper baseMapper;
 
-    private final WfFormMapper formMapper;
+    private final WfFormMapperBaseMapper formMapper;
 
     /**
      * 新增流程实例关联表单

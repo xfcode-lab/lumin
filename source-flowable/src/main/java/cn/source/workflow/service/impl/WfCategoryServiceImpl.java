@@ -12,7 +12,7 @@ import cn.source.common.core.page.TableDataInfo;
 import cn.source.common.utils.StringUtils;
 import cn.source.common.mybatiesplus.TableDataWrapper;
 import cn.source.workflow.domain.vo.WfCategoryVo;
-import cn.source.workflow.mapper.WfCategoryMapper;
+import cn.source.workflow.mapper.WfCategoryMapperBaseMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -30,7 +30,7 @@ import java.util.Map;
 @Service
 public class WfCategoryServiceImpl implements IWfCategoryService {
 
-    private final WfCategoryMapper baseMapper;
+    private final WfCategoryMapperBaseMapper baseMapper;
 
     @Override
     public WfCategoryVo queryById(Long categoryId){
