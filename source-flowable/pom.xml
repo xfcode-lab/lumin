@@ -58,5 +58,10 @@
         <groupId>cn.source</groupId>
         <artifactId>source-system</artifactId>
     </dependency>
+    <dependency>
+        <groupId>cn.dev33</groupId>
+        <artifactId>sa-token-core</artifactId>
+        <version>1.34.0</version>
+    </dependency>
 </dependencies>
 </project>
