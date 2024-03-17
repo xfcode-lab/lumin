@@ -10,7 +10,7 @@ pit是居于开源字节和若依开发的一套开源的快速开发平台!
 * 移动端采用Vue、Uniapp、Uview。
 * PC端采用Vue、Element UI。
 * 后端采用Spring Boot、Mybatis、Spring Security、Redis & Jwt。
-* 使用Flowable、Bpmn.io实现工作流(不再维护)。
+* 使用Flowable、Bpmn.io实现工作流。
 * 使用Websocket实现即时通讯。
 * 使用OSS、COS实现对象存储。
 * 使用Handsontable实现类Excel拖拽赋值的Web数据录入。
@@ -24,6 +24,7 @@ pit是居于开源字节和若依开发的一套开源的快速开发平台!
 * 支持微信、支付宝等三方支付。
 * 支持加载动态权限菜单，控制菜单权限，按钮权限，数据权限。
 * 高效率开发，使用代码生成器可以一键生成前后端代码。
+* 支持gpt，将gpt应用到项目中，方便用户编写总结报告、图片、视频等操作。
 
 ### 在线体验
 
@@ -58,9 +59,9 @@ pit是居于开源字节和若依开发的一套开源的快速开发平台!
 
 ### 部分截图
 #### 1. 后台截图
-![输入图片说明](https://gitee.com/open-source-byte/source-mall/raw/master/doc/5.png)
+![输入图片说明](https://gitee.com/open-source-byte/house-service/raw/master/doc/5.png)
 ![输入图片说明](https://gitee.com/open-source-byte/house/raw/master/docs/image/manage1.png)
-![输入图片说明](https://gitee.com/open-source-byte/source-mall/raw/master/doc/6.png)
+![输入图片说明](https://gitee.com/open-source-byte/house-service/raw/master/doc/6.png)
 ### 番外篇
 
 **企业为什么需要快速开发平台？零代码开发还不够吗？**

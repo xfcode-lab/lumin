@@ -223,6 +223,7 @@
         <module>source-generator</module>
         <module>source-common</module>
         <module>source-flowable</module>
+        <module>source-ai</module>
     </modules>
     <packaging>pom</packaging>
 
