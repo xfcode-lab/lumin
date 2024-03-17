@@ -14,6 +14,9 @@
     <description>
         web服务入口
     </description>
+    <properties>
+        <source.version>4.0.0</source.version>
+    </properties>
 
     <dependencies>
 
@@ -37,7 +40,7 @@
             <version>1.6.2</version>
         </dependency>
 
-         <!-- Mysql驱动包 -->
+        <!-- Mysql驱动包 -->
         <dependency>
             <groupId>mysql</groupId>
             <artifactId>mysql-connector-java</artifactId>
@@ -73,6 +76,13 @@
             <groupId>cn.source</groupId>
             <artifactId>source-generator</artifactId>
         </dependency>
+
+        <!-- 代码生成-->
+        <dependency>
+            <groupId>cn.source</groupId>
+            <artifactId>source-flowable</artifactId>
+            <version>${source.version}</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -100,7 +110,7 @@
                     <failOnMissingWebXml>false</failOnMissingWebXml>
                     <warName>${project.artifactId}</warName>
                 </configuration>
-           </plugin>
+            </plugin>
         </plugins>
         <finalName>${project.artifactId}</finalName>
     </build>

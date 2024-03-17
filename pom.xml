@@ -222,6 +222,7 @@
         <module>source-quartz</module>
         <module>source-generator</module>
         <module>source-common</module>
+        <module>source-flowable</module>
     </modules>
     <packaging>pom</packaging>
 
