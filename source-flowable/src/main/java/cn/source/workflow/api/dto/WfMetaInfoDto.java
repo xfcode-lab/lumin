@@ -1,4 +1,4 @@
-package cn.source.workflow.domain.dto;
+package cn.source.workflow.api.dto;
 
 import lombok.Data;
 

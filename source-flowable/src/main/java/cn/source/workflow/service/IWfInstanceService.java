@@ -1,6 +1,6 @@
 package cn.source.workflow.service;
 
-import cn.source.workflow.domain.bo.WfTaskBo;
+import cn.source.workflow.api.bo.WfTaskBo;
 import org.flowable.engine.history.HistoricProcessInstance;
 
 import java.util.Map;

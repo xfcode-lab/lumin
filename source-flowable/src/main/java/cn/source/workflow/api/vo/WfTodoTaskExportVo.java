@@ -1,4 +1,4 @@
-package cn.source.workflow.domain.vo;
+package cn.source.workflow.api.vo;
 
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.fasterxml.jackson.annotation.JsonFormat;

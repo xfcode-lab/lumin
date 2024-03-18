@@ -2,9 +2,9 @@ package cn.source.workflow.service;
 
 import cn.source.common.core.page.TableDataInfo;
 import cn.source.common.PageQuery;
-import cn.source.workflow.domain.bo.WfCopyBo;
-import cn.source.workflow.domain.bo.WfTaskBo;
-import cn.source.workflow.domain.vo.WfCopyVo;
+import cn.source.workflow.api.bo.WfCopyBo;
+import cn.source.workflow.api.bo.WfTaskBo;
+import cn.source.workflow.api.vo.WfCopyVo;
 
 import java.util.List;
 

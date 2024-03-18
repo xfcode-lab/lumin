@@ -1,4 +1,4 @@
-package cn.source.workflow.domain.vo;
+package cn.source.workflow.api.vo;
 
 import lombok.Data;
 
@@ -10,8 +10,6 @@ import lombok.Data;
  */
 @Data
 public class WfDeployFormVo {
-
-    private static final long serialVersionUID = 1L;
 
     /**
      * 流程部署主键

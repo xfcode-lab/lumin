@@ -1,5 +1,7 @@
-package cn.source.workflow.domain.bo;
+package cn.source.workflow.api.bo;
 
+import cn.source.workflow.api.validate.AddGroup;
+import cn.source.workflow.api.validate.EditGroup;
 import lombok.Data;
 
 import javax.validation.constraints.NotBlank;
@@ -16,22 +18,22 @@ public class WfModelBo {
     /**
      * 模型主键
      */
-    @NotNull(message = "模型主键不能为空")
+    @NotNull(message = "模型主键不能为空", groups = { EditGroup.class })
     private String modelId;
     /**
      * 模型名称
      */
-    @NotNull(message = "模型名称不能为空")
+    @NotNull(message = "模型名称不能为空", groups = { AddGroup.class, EditGroup.class })
     private String modelName;
     /**
      * 模型Key
      */
-    @NotNull(message = "模型Key不能为空")
+    @NotNull(message = "模型Key不能为空", groups = { AddGroup.class, EditGroup.class })
     private String modelKey;
     /**
      * 流程分类
      */
-    @NotBlank(message = "流程分类不能为空")
+    @NotBlank(message = "流程分类不能为空", groups = { AddGroup.class, EditGroup.class })
     private String category;
     /**
      * 描述

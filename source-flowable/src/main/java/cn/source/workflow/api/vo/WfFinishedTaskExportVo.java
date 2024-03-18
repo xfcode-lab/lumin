@@ -1,4 +1,4 @@
-package cn.source.workflow.domain.vo;
+package cn.source.workflow.api.vo;
 
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -9,14 +9,13 @@ import java.io.Serializable;
 import java.util.Date;
 
 /**
- * 待签流程对象导出VO
+ * 已办流程对象导出VO
  *
  * @author konbai
  */
 @Data
 @NoArgsConstructor
-public class WfClaimTaskExportVo implements Serializable {
-    private static final long serialVersionUID = 1L;
+public class WfFinishedTaskExportVo implements Serializable {
 
     /**
      * 任务编号
@@ -54,4 +53,17 @@ public class WfClaimTaskExportVo implements Serializable {
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @ExcelProperty(value = "接收时间")
     private Date createTime;
+
+    /**
+     * 审批时间
+     */
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @ExcelProperty(value = "审批时间")
+    private Date finishTime;
+
+    /**
+     * 任务耗时
+     */
+    @ExcelProperty(value = "任务耗时")
+    private String duration;
 }

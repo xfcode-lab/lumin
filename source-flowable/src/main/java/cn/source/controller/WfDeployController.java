@@ -4,12 +4,10 @@ import cn.dev33.satoken.annotation.SaCheckPermission;
 import cn.source.common.BController;
 import cn.source.common.PageQuery;
 import cn.source.common.R;
-import cn.source.common.core.controller.BaseController;
 import cn.source.common.core.page.TableDataInfo;
-import cn.source.common.enums.BusinessType;
 import cn.source.flowable.core.domain.ProcessQuery;
-import cn.source.workflow.domain.vo.WfDeployVo;
-import cn.source.workflow.domain.vo.WfFormVo;
+import cn.source.workflow.api.vo.WfDeployVo;
+import cn.source.workflow.api.vo.WfFormVo;
 import cn.source.workflow.service.IWfDeployFormService;
 import cn.source.workflow.service.IWfDeployService;
 

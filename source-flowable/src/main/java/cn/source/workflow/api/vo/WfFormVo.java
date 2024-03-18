@@ -1,4 +1,4 @@
-package cn.source.workflow.domain.vo;
+package cn.source.workflow.api.vo;
 
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
@@ -13,8 +13,6 @@ import lombok.Data;
 @Data
 @ExcelIgnoreUnannotated
 public class WfFormVo {
-
-    private static final long serialVersionUID = 1L;
 
     /**
      * 表单主键

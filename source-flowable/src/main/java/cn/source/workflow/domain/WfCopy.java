@@ -1,5 +1,6 @@
 package cn.source.workflow.domain;
 
+import cn.source.common.MyBatiesPlusBaseEntity;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
@@ -16,7 +17,7 @@ import lombok.EqualsAndHashCode;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @TableName("wf_copy")
-public class WfCopy extends BaseEntity {
+public class WfCopy extends MyBatiesPlusBaseEntity {
 
     private static final long serialVersionUID=1L;
 

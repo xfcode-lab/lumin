@@ -11,7 +11,7 @@ import cn.source.common.PageQuery;
 import cn.source.common.core.page.TableDataInfo;
 import cn.source.common.utils.StringUtils;
 import cn.source.common.mybatiesplus.TableDataWrapper;
-import cn.source.workflow.domain.vo.WfCategoryVo;
+import cn.source.workflow.api.vo.WfCategoryVo;
 import cn.source.workflow.mapper.WfCategoryMapperBaseMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

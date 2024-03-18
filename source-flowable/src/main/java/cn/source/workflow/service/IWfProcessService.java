@@ -2,9 +2,9 @@ package cn.source.workflow.service;
 
 import cn.source.flowable.core.FormConf;
 import cn.source.flowable.core.domain.ProcessQuery;
-import cn.source.workflow.domain.vo.WfDefinitionVo;
-import cn.source.workflow.domain.vo.WfDetailVo;
-import cn.source.workflow.domain.vo.WfTaskVo;
+import cn.source.workflow.api.vo.WfDefinitionVo;
+import cn.source.workflow.api.vo.WfDetailVo;
+import cn.source.workflow.api.vo.WfTaskVo;
 import cn.source.common.PageQuery;
 import cn.source.common.core.page.TableDataInfo;
 

@@ -1,4 +1,4 @@
-package cn.source.workflow.domain.vo;
+package cn.source.workflow.api.vo;
 
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -16,7 +16,6 @@ import java.util.Date;
 @Data
 @NoArgsConstructor
 public class WfOwnTaskExportVo implements Serializable {
-    private static final long serialVersionUID = 1L;
 
     /**
      * 流程实例ID

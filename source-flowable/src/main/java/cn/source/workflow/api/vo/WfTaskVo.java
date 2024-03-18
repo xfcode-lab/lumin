@@ -1,6 +1,6 @@
-package cn.source.workflow.domain.vo;
+package cn.source.workflow.api.vo;
 
-import cn.source.workflow.domain.dto.WfCommentDto;
+import cn.source.workflow.api.dto.WfCommentDto;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;

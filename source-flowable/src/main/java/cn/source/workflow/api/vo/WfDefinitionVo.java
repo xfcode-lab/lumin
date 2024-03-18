@@ -1,5 +1,7 @@
-package cn.source.workflow.domain.vo;
+package cn.source.workflow.api.vo;
 
+import cn.source.common.ExcelDictConvert;
+import cn.source.common.ExcelDictFormat;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
 import lombok.Data;
@@ -7,17 +9,16 @@ import lombok.Data;
 import java.util.Date;
 
 
+
 /**
- * 流程部署视图对象
+ * 流程定义视图对象 workflow_definition
  *
  * @author KonBAI
- * @date 2022-06-30
+ * @date 2022-01-17
  */
 @Data
 @ExcelIgnoreUnannotated
-public class WfDeployVo {
-
-    private static final long serialVersionUID = 1L;
+public class WfDefinitionVo {
 
     /**
      * 流程定义ID
@@ -46,6 +47,7 @@ public class WfDeployVo {
     /**
      * 版本
      */
+    @ExcelProperty(value = "版本")
     private Integer version;
 
     /**
@@ -67,9 +69,10 @@ public class WfDeployVo {
     private String deploymentId;
 
     /**
-     * 流程定义状态: 1:激活 , 2:中止
+     * 流程是否暂停（true:挂起 false:激活 ）
      */
-    @ExcelProperty(value = "流程定义状态: 1:激活 , 2:中止")
+    @ExcelProperty(value = "流程是否挂起", converter = ExcelDictConvert.class)
+    @ExcelDictFormat(readConverterExp = "true=挂起,false=激活")
     private Boolean suspended;
 
     /**

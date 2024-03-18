@@ -15,7 +15,7 @@
         <result property="remark" column="remark"/>
     </resultMap>
 
-    <select id="selectFormVoList" resultType="cn.source.workflow.domain.vo.WfFormVo">
+    <select id="selectFormVoList" resultType="cn.source.workflow.api.vo.WfFormVo">
         SELECT
             t1.form_id AS formId,
             t1.form_name AS formName,

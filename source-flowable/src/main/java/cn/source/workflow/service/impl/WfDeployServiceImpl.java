@@ -11,7 +11,7 @@ import cn.source.common.mybatiesplus.TableDataWrapper;
 import cn.source.flowable.core.domain.ProcessQuery;
 import cn.source.flowable.utils.ProcessUtils;
 import cn.source.workflow.domain.WfDeployForm;
-import cn.source.workflow.domain.vo.WfDeployVo;
+import cn.source.workflow.api.vo.WfDeployVo;
 import cn.source.workflow.mapper.WfDeployFormMapperBaseMapper;
 import lombok.RequiredArgsConstructor;
 import org.flowable.common.engine.impl.db.SuspensionState;

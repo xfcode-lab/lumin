@@ -1,7 +1,7 @@
 package cn.source.workflow.service;
 
 import cn.source.workflow.domain.WfDeployForm;
-import cn.source.workflow.domain.vo.WfFormVo;
+import cn.source.workflow.api.vo.WfFormVo;
 import org.flowable.bpmn.model.BpmnModel;
 
 /**

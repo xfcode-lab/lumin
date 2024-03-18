@@ -1,4 +1,4 @@
-package cn.source.workflow.domain.vo;
+package cn.source.workflow.api.vo;
 
 import cn.hutool.core.util.ObjectUtil;
 import cn.source.flowable.core.FormConf;
@@ -14,7 +14,6 @@ import java.util.List;
  */
 @Data
 public class WfDetailVo {
-
     /**
      * 任务表单信息
      */
@@ -24,7 +23,6 @@ public class WfDetailVo {
      * 历史流程节点信息
      */
     private List<WfProcNodeVo> historyProcNodeList;
-
     /**
      * 流程表单列表
      */

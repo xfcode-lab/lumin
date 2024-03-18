@@ -12,7 +12,7 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import cn.source.common.exception.ServiceException;
 import cn.source.common.utils.StringUtils;
-import cn.source.workflow.domain.vo.WfFormVo;
+import cn.source.workflow.api.vo.WfFormVo;
 import cn.source.workflow.mapper.WfDeployFormMapperBaseMapper;
 import cn.source.workflow.mapper.WfFormMapperBaseMapper;
 import lombok.RequiredArgsConstructor;

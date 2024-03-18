@@ -1,4 +1,4 @@
-package cn.source.workflow.domain.vo;
+package cn.source.workflow.api.vo;
 
 import com.alibaba.excel.annotation.ExcelProperty;
 import lombok.Data;
@@ -15,7 +15,6 @@ import java.util.Date;
 @Data
 @NoArgsConstructor
 public class WfModelExportVo implements Serializable {
-    private static final long serialVersionUID = 1L;
     /**
      * 模型ID
      */

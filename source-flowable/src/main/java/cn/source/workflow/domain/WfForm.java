@@ -1,5 +1,6 @@
 package cn.source.workflow.domain;
 
+import cn.source.common.MyBatiesPlusBaseEntity;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import cn.source.common.core.domain.BaseEntity;
@@ -15,7 +16,7 @@ import lombok.EqualsAndHashCode;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @TableName("wf_form")
-public class WfForm extends BaseEntity {
+public class WfForm extends MyBatiesPlusBaseEntity {
     private static final long serialVersionUID = 1L;
 
     /**

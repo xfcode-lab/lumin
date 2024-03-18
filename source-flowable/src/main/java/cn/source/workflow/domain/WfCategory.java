@@ -1,9 +1,9 @@
 package cn.source.workflow.domain;
 
+import cn.source.common.MyBatiesPlusBaseEntity;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
-import cn.source.common.core.domain.BaseEntity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -18,10 +18,7 @@ import javax.validation.constraints.NotBlank;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @TableName("wf_category")
-public class WfCategory extends BaseEntity {
-
-    private static final long serialVersionUID=1L;
-
+public class WfCategory extends MyBatiesPlusBaseEntity {
     /**
      * 分类ID
      */

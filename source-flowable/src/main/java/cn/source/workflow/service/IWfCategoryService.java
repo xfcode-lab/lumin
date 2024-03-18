@@ -3,7 +3,7 @@ package cn.source.workflow.service;
 import cn.source.common.PageQuery;
 import cn.source.common.core.page.TableDataInfo;
 import cn.source.workflow.domain.WfCategory;
-import cn.source.workflow.domain.vo.WfCategoryVo;
+import cn.source.workflow.api.vo.WfCategoryVo;
 
 import java.util.Collection;
 import java.util.List;

@@ -17,7 +17,7 @@ import cn.source.flowable.flow.FlowableUtils;
 import cn.source.flowable.utils.ModelUtils;
 import cn.source.flowable.utils.TaskUtils;
 import cn.source.system.service.ISysUserService;
-import cn.source.workflow.domain.bo.WfTaskBo;
+import cn.source.workflow.api.bo.WfTaskBo;
 import cn.source.workflow.service.IWfCopyService;
 import cn.source.workflow.service.IWfTaskService;
 import lombok.RequiredArgsConstructor;

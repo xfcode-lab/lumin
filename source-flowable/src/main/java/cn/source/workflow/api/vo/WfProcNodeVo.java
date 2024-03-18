@@ -1,4 +1,4 @@
-package cn.source.workflow.domain.vo;
+package cn.source.workflow.api.vo;
 
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -17,7 +17,7 @@ import java.util.List;
  */
 @Data
 @ExcelIgnoreUnannotated
-public class WfProcNodeVo implements Serializable {
+public class WfProcNodeVo{
     /**
      * 流程ID
      */

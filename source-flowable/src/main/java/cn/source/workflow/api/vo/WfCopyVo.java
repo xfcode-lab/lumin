@@ -1,4 +1,4 @@
-package cn.source.workflow.domain.vo;
+package cn.source.workflow.api.vo;
 
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
@@ -16,8 +16,6 @@ import java.util.Date;
 @Data
 @ExcelIgnoreUnannotated
 public class WfCopyVo {
-
-    private static final long serialVersionUID = 1L;
 
     /**
      * 抄送主键

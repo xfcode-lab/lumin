@@ -2,8 +2,8 @@ package cn.source.workflow.service;
 
 import cn.source.common.PageQuery;
 import cn.source.common.core.page.TableDataInfo;
-import cn.source.workflow.domain.bo.WfModelBo;
-import cn.source.workflow.domain.vo.WfModelVo;
+import cn.source.workflow.api.bo.WfModelBo;
+import cn.source.workflow.api.vo.WfModelVo;
 
 import java.util.Collection;
 import java.util.List;

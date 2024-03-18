@@ -1,10 +1,9 @@
-package cn.source.workflow.domain.dto;
+package cn.source.workflow.api.dto;
 
 import cn.source.common.core.domain.entity.SysRole;
 import cn.source.common.core.domain.entity.SysUser;
 import lombok.Data;
 
-import java.io.Serializable;
 import java.util.List;
 
 /**
@@ -13,7 +12,7 @@ import java.util.List;
  * @createTime 2022/3/10 00:12
  */
 @Data
-public class WfNextDto implements Serializable {
+public class WfNextDto {
 
     private String type;
 

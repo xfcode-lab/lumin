@@ -3,7 +3,7 @@ package cn.source.controller;
 
 import cn.source.common.BController;
 import cn.source.common.R;
-import cn.source.workflow.domain.bo.WfTaskBo;
+import cn.source.workflow.api.bo.WfTaskBo;
 import cn.source.workflow.service.IWfInstanceService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

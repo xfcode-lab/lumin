@@ -1,4 +1,4 @@
-package cn.source.workflow.domain.bo;
+package cn.source.workflow.api.bo;
 
 import lombok.Data;
 
@@ -21,6 +21,7 @@ public class WfTaskBo {
      * 任务名称
      */
     private String taskName;
+
     /**
      * 用户Id
      */

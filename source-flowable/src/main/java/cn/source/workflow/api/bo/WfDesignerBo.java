@@ -1,5 +1,7 @@
-package cn.source.workflow.domain.bo;
+package cn.source.workflow.api.bo;
 
+import cn.source.workflow.api.validate.AddGroup;
+import cn.source.workflow.api.validate.EditGroup;
 import lombok.Data;
 
 import javax.validation.constraints.NotBlank;
@@ -17,18 +19,18 @@ public class WfDesignerBo {
     /**
      * 流程名称
      */
-    @NotNull(message = "流程名称")
+    @NotNull(message = "流程名称", groups = { AddGroup.class, EditGroup.class })
     private String name;
 
     /**
      * 流程分类
      */
-    @NotBlank(message = "流程分类")
+    @NotBlank(message = "流程分类", groups = { AddGroup.class, EditGroup.class })
     private String category;
 
     /**
      * XML字符串
      */
-    @NotBlank(message = "XML字符串")
+    @NotBlank(message = "XML字符串", groups = { AddGroup.class, EditGroup.class })
     private String xml;
 }

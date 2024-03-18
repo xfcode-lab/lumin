@@ -1,8 +1,8 @@
 package cn.source.workflow.mapper;
 
 import cn.source.common.mybatiesplus.mapper.MybatiesPlusBaseMapper;
+import cn.source.workflow.api.vo.WfCategoryVo;
 import cn.source.workflow.domain.WfCategory;
-import cn.source.workflow.domain.vo.WfCategoryVo;
 import org.springframework.stereotype.Repository;
 
 /**
