@@ -83,6 +83,15 @@ pit是居于开源字节和若依开发的一套开源的快速开发平台!
 | :------: | 
 | <img src="https://gitee.com/abocode-source/pit/blob/master/doc/images/qq01.jpg" width="200px">|
 
+### vue
+* 基础版
+  
+  https://gitee.com/abocode-source/pit-web/pit-web
+  
+* 流程版
+
+https://gitee.com/abocode-source/pit-web/pit-web-flow
+
 ### 结语
 
 欢迎一起探讨，如果您觉得还可以，您可以给我点一个star
