@@ -24,7 +24,6 @@ import static cn.source.common.utils.DictUtils.SEPARATOR;
 @Data
 public class PageQuery implements Serializable {
 
-    private static final long serialVersionUID = 1L;
 
     /**
      * 分页大小

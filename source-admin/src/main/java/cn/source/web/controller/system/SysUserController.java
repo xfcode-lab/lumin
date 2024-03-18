@@ -4,10 +4,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 import javax.servlet.http.HttpServletResponse;
 
-import cn.dev33.satoken.annotation.SaCheckPermission;
-import cn.hutool.core.lang.tree.Tree;
-import cn.source.common.R;
-import cn.source.common.core.domain.entity.SysDept;
+import cn.dev33.satoken.annotation.SaCheckLogin;
+import cn.source.common.PageQuery;
 import org.apache.commons.lang3.ArrayUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -234,5 +232,16 @@ public class SysUserController extends BaseController
     {
         userService.insertUserAuth(userId, roleIds);
         return success();
+    }
+
+    /**
+     * 查询用户列表，用于用户选择场景
+     */
+    @SaCheckLogin
+    @GetMapping("/selectUser")
+    public TableDataInfo<SysUser> selectUser(SysUser user, PageQuery pageQuery) {
+        startPage();
+        List<SysUser> list = userService.selectUserList(user);
+        return getDataTable(list);
     }
 }
