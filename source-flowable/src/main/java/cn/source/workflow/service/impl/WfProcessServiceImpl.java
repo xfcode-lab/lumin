@@ -673,7 +673,8 @@ public class WfProcessServiceImpl extends FlowServiceFactory implements IWfProce
         detailVo.setBpmnXml(bpmnXmlStr);
         detailVo.setHistoryProcNodeList(historyProcNodeList(historicProcIns));
         detailVo.setProcessFormList(processFormList(bpmnModel, historicProcIns));
-        detailVo.setFlowViewer(getFlowViewer(bpmnModel, procInsId));
+        WfViewerVo flowViewer = getFlowViewer(bpmnModel, procInsId);
+        detailVo.setFlowViewer(flowViewer);
         return detailVo;
     }
 

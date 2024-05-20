@@ -18,7 +18,6 @@ import java.util.Set;
 @AllArgsConstructor
 @ExcelIgnoreUnannotated
 public class WfViewerVo {
-
     /**
      * 获取流程实例的历史节点（去重）
      */
@@ -38,4 +37,5 @@ public class WfViewerVo {
      * 已拒绝
      */
     private Set<String> rejectedTaskSet;
+
 }
