@@ -55,3 +55,10 @@ spring:
                 wall:
                     config:
                         multi-statement-allow: true
+
+##ElasticSearch服务配置 for highLevelRestClient
+esclient:
+    master-host: 127.0.0.1
+    master-port: 9200
+    master-user-name: elastic
+    master-user-pwd: xxxxxxxxxxx

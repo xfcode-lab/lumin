@@ -224,6 +224,7 @@
         <module>source-common</module>
         <module>source-flowable</module>
         <module>source-ai</module>
+        <module>source-kb</module>
     </modules>
     <packaging>pom</packaging>
 
