@@ -8,6 +8,7 @@ import javax.servlet.http.HttpServletRequest;
 
 import cn.source.common.core.controller.BaseController;
 import cn.source.common.core.domain.AjaxResult;
+import cn.source.common.core.page.PageDomain;
 import cn.source.common.core.page.TableDataInfo;
 import cn.source.api.QueryUniqueWikiVO;
 import cn.source.api.KmSearchResultVO;
@@ -27,41 +28,21 @@ public class KmSearchController extends BaseController {
 	@Autowired
 	private KmSearchService kmSearchRecordService;
 
-	 @ApiOperation(value="-热词报告")
-	 @GetMapping(value = "/hotKeywordReport")
-	public TableDataInfo<?> hotKeywordReport(){
-		 List<String> result =  kmSearchRecordService.hotKeywordReport();
-		 return getDataTable(result);
-	}
-
-	 @ApiOperation(value="-热门专题报告")
-	 @GetMapping(value = "/hotTopicReport")
-	 public TableDataInfo<?> hotTopicReport(){
-		 List<String> result =  kmSearchRecordService.hotTopicReport();
-		 return getDataTable(result);
-
-	 }
-
-
 	@ApiOperation(value="普通检索")
 	@GetMapping(value = "/search")
-	public AjaxResult searchDoc(QueryUniqueWikiVO queryUniqueWikiVO,
-								@RequestParam(name="pageNo", defaultValue="1") Integer pageNo,
-								@RequestParam(name="pageSize", defaultValue="10") Integer pageSize,
+	public AjaxResult search(QueryUniqueWikiVO queryUniqueWikiVO,
+							 PageDomain pageQuery,
 								HttpServletRequest req){
 			if(queryUniqueWikiVO.getKeywords() !=null && queryUniqueWikiVO.getKeywords().size() >0) {
 				queryUniqueWikiVO.setKeywords(
 						KmStringUtils.splitStrListToList(
 								queryUniqueWikiVO.getKeywords()));
 			}
-			Page<WikiVO> page = new Page<>(pageNo, pageSize);
-			KmSearchResultVO kmSearchResultVO = kmSearchRecordService.searchESKmDoc(page, queryUniqueWikiVO, req);
+	       Page<WikiVO> page = new Page<WikiVO>(pageQuery.getPageNum(), pageQuery.getPageSize());
+			KmSearchResultVO kmSearchResultVO = kmSearchRecordService.searchESKmDoc(page, queryUniqueWikiVO);
 		return AjaxResult.success(kmSearchResultVO);
 	}
 
-
-
-	//以下是ES库综合检索api
 	/**
 	 * @param docId  指想排重的docid
 	 * @param checkType
@@ -69,20 +50,34 @@ public class KmSearchController extends BaseController {
 	 */
 	@ApiOperation(value="排重检索")
 	@GetMapping(value = "/search/distinct")
-	public AjaxResult docDPCheck(String docId,String checkType,
-								@RequestParam(name="pageNo", defaultValue="1") Integer pageNo,
-								@RequestParam(name="pageSize", defaultValue="10") Integer pageSize,
-								HttpServletRequest req) throws IOException {
+	public AjaxResult searchDistinct(String docId, String checkType, PageDomain pageQuery,
+									 HttpServletRequest req) throws IOException {
 			QueryUniqueWikiVO queryUniqueWikiVO = new QueryUniqueWikiVO();
 			queryUniqueWikiVO.setColumn("_score");
 			queryUniqueWikiVO.setOrder("desc");
 			String docTitle ="www";
-
-			if(checkType.equals("1") && docTitle != null && !docTitle.isEmpty())
+			if(checkType.equals("1") && docTitle != null && !docTitle.isEmpty()){
 				queryUniqueWikiVO.setTitle(docTitle);
-
-			Page<WikiVO> page = new Page<WikiVO>(pageNo, pageSize);
-			KmSearchResultVO kmSearchResultVO = kmSearchRecordService.checkDuplicateESKmDoc(page, queryUniqueWikiVO, req);
+			}
+			Page<WikiVO> page = new Page<WikiVO>(pageQuery.getPageNum(), pageQuery.getPageSize());
+			KmSearchResultVO kmSearchResultVO = kmSearchRecordService.checkDuplicateESKmDoc(page, queryUniqueWikiVO);
 			return AjaxResult.success(kmSearchResultVO);
 	}
+
+
+	@ApiOperation(value="-热词报告")
+	@GetMapping(value = "/hotKeywordReport")
+	public TableDataInfo<?> hotKeywordReport(){
+		List<String> result =  kmSearchRecordService.hotKeywordReport();
+		return getDataTable(result);
+	}
+
+	@ApiOperation(value="-热门专题报告")
+	@GetMapping(value = "/hotTopicReport")
+	public TableDataInfo<?> hotTopicReport(){
+		List<String> result =  kmSearchRecordService.hotTopicReport();
+		return getDataTable(result);
+
+	}
+
 }

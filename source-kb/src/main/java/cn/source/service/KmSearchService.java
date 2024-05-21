@@ -19,9 +19,9 @@ public interface KmSearchService{
     List<String> hotTopicReport() ;
     List<WikiTree> retriveHotTopic() ;
 
-    KmSearchResultVO searchESKmDoc(Page<WikiVO> page, QueryUniqueWikiVO queryUniqueWikiVO, HttpServletRequest req);
+    KmSearchResultVO searchESKmDoc(Page<WikiVO> page, QueryUniqueWikiVO queryUniqueWikiVO);
 
-    KmSearchResultVO checkDuplicateESKmDoc(Page<WikiVO> page, QueryUniqueWikiVO queryUniqueWikiVO, HttpServletRequest req) throws IOException;
+    KmSearchResultVO checkDuplicateESKmDoc(Page<WikiVO> page, QueryUniqueWikiVO queryUniqueWikiVO);
 
     UniqueWikiVO getEsDocByDocId(String indexId);
 }

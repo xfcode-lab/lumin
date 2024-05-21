@@ -4,6 +4,7 @@ import cn.hutool.core.date.DatePattern;
 import cn.hutool.json.JSONConfig;
 import cn.hutool.json.JSONObject;
 import cn.source.api.*;
+import cn.source.common.utils.ServletUtils;
 import cn.source.domain.Wiki;
 import cn.source.api.WikiTree;
 import cn.source.service.KmSearchBaseService;
@@ -184,7 +185,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
    管理排重检索
     */
     @Override
-    public KmSearchResultVO checkDuplicateESKmDoc(Page<WikiVO> page, QueryUniqueWikiVO queryUniqueWikiVO, HttpServletRequest req ) throws IOException {
+    public KmSearchResultVO checkDuplicateESKmDoc(Page<WikiVO> page, QueryUniqueWikiVO queryUniqueWikiVO)  {
         List<UniqueWikiVO> uniqueWikiVOList = new ArrayList<>();
         Page<WikiVO> resultVOPage = new Page<WikiVO>(page.getCurrent(), page.getSize());
         KmSearchResultVO kmSearchResultVO = new KmSearchResultVO();
@@ -268,7 +269,12 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
         searchRequest.source(searchSourceBuilder);
         searchRequest.indices(DocIndexAliasName);
 
-        SearchResponse searchResponse = restHighLevelClient.search(searchRequest, RequestOptions.DEFAULT);
+        SearchResponse searchResponse = null;
+        try {
+            searchResponse = restHighLevelClient.search(searchRequest, RequestOptions.DEFAULT);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         if(searchResponse.status() != RestStatus.OK || searchResponse.getHits().getTotalHits().value<=0){
             kmSearchResultVO.setPage(resultVOPage);
             kmSearchResultVO.setSuccess(true);
@@ -314,16 +320,17 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
 
 
     @Override
-    public KmSearchResultVO searchESKmDoc(Page<WikiVO> page, QueryUniqueWikiVO queryUniqueWikiVO, HttpServletRequest req )  {
-        Map<String, String[]> parameterMap = req.getParameterMap();
+    public KmSearchResultVO searchESKmDoc(Page<WikiVO> page, QueryUniqueWikiVO queryUniqueWikiVO )  {
+
         List<UniqueWikiVO> uniqueWikiVOList = new ArrayList<>();
         Page<WikiVO> resultVOPage = new Page<WikiVO>(page.getCurrent(), page.getSize());
         KmSearchResultVO kmSearchResultVO = new KmSearchResultVO();
 
         Wiki wiki = new Wiki();
 
+        HttpServletRequest req= ServletUtils.getRequest();
         HttpSession session = req.getSession();
-
+        Map<String, String[]> parameterMap = req.getParameterMap();
         //最终条件
         BoolQueryBuilder boolQueryBuilder = QueryBuilders.boolQuery();
         //普通检索的条件，综合 ： 标题、关键字、全文 合并检索
