@@ -16,7 +16,17 @@ public abstract class KmSearchBaseService {
     public static Integer SaveTimeOutHours = 1;     //1小时
 
 
+    public float getContentSearchBoost() {
+        return 1;
+    }
 
+    public float getKeywordSearchBoost() {
+        return 1;
+    }
+
+    public float getTitleSearchBoost() {
+        return 1;
+    }
 
     public static String formatDateyyyyMM(Date date){
         SimpleDateFormat sd = new SimpleDateFormat("yyyyMM");

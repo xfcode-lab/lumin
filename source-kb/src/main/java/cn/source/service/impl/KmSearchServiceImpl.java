@@ -108,10 +108,10 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
         searchRequest.source(searchSourceBuilder);
         searchRequest.indices(KMSearchRecordIndexAliasName);
 
-        SearchResponse searchResponse = null;
+
         List<String> result = new ArrayList<>();
         try {
-            searchResponse = restHighLevelClient.search(searchRequest, RequestOptions.DEFAULT);
+            SearchResponse searchResponse = restHighLevelClient.search(searchRequest, RequestOptions.DEFAULT);
             if(searchResponse.status() != RestStatus.OK || searchResponse.getHits().getTotalHits().value<=0){
                 return null;
             }
@@ -127,9 +127,8 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
                 }
             }
         } catch (IOException e) {
-            e.printStackTrace();
+          log.warn("es查询失败",e);
         }
-
         return  result;
     }
 
@@ -156,7 +155,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
         try {
             searchResponse = restHighLevelClient.search(searchRequest, RequestOptions.DEFAULT);
         } catch (IOException e) {
-            e.printStackTrace();
+            log.warn("es查询失败",e);
         }
         if(searchResponse.status() != RestStatus.OK || searchResponse.getHits().getTotalHits().value<=0){
             return null;
@@ -173,9 +172,9 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
                 wikiTree.setPid("");
                 wikiTree.setName(term);
                 wikiTree.setCode("");
-
-                if(wikiTree !=null )
+                if(wikiTree !=null ){
                     result.add(wikiTree);
+                }
             }
         }
         return  result;
@@ -191,17 +190,11 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
         KmSearchResultVO kmSearchResultVO = new KmSearchResultVO();
 
         Wiki wiki = new Wiki();
-
         BoolQueryBuilder boolQueryBuilder = QueryBuilders.boolQuery();
         List<String> keywords = new ArrayList<>();
         SearchSourceBuilder searchSourceBuilder = new SearchSourceBuilder();
 
         String duplicateCheckHitRate =  "50%";
-        String duplicateCheckHitRateConfig="50%";
-        if(duplicateCheckHitRateConfig !=null && !duplicateCheckHitRateConfig.isEmpty())
-            duplicateCheckHitRate= duplicateCheckHitRateConfig;
-
-
         //1、标题检索 高级用must，高级用should
         if (queryUniqueWikiVO.getTitle() != null && !queryUniqueWikiVO.getTitle().isEmpty()) {
             keywords.add(queryUniqueWikiVO.getTitle());
@@ -280,7 +273,6 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
             kmSearchResultVO.setSuccess(true);
         }
         else {
-
             SearchHits hits = searchResponse.getHits();
             SearchHit[] searchHits = hits.getHits();
 
@@ -302,32 +294,27 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
                     }
                 }
                 uniqueWikiVOList.add(uniqueWikiVO);
-
             }
 
             List<WikiVO> wikiVOList = retrieveDocDbInfo(uniqueWikiVOList);
             resultVOPage.setRecords(wikiVOList);
             //set page
             resultVOPage.setTotal(hits.getTotalHits().value);
-//            resultVOPage.setHitCount(hits.getTotalHits().value > 0);
-
+//          resultVOPage.setHitCount(hits.getTotalHits().value > 0);
             kmSearchResultVO.setPage(resultVOPage);
             kmSearchResultVO.setSuccess(true);
         }
-
         return kmSearchResultVO;
     }
 
 
     @Override
     public KmSearchResultVO searchESKmDoc(Page<WikiVO> page, QueryUniqueWikiVO queryUniqueWikiVO )  {
-
         List<UniqueWikiVO> uniqueWikiVOList = new ArrayList<>();
         Page<WikiVO> resultVOPage = new Page<WikiVO>(page.getCurrent(), page.getSize());
         KmSearchResultVO kmSearchResultVO = new KmSearchResultVO();
 
         Wiki wiki = new Wiki();
-
         HttpServletRequest req= ServletUtils.getRequest();
         HttpSession session = req.getSession();
         Map<String, String[]> parameterMap = req.getParameterMap();
@@ -649,17 +636,15 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
         try {
             searchResponse = restHighLevelClient.search(searchRequest, RequestOptions.DEFAULT);
         } catch (IOException e) {
-            e.printStackTrace();
+            log.warn("es查询失败",e);
         }
         if(searchResponse.status() != RestStatus.OK || searchResponse.getHits().getTotalHits().value<=0){
             kmSearchResultVO.setPage(resultVOPage);
             kmSearchResultVO.setSuccess(true);
         }
         else {
-
             SearchHits hits = searchResponse.getHits();
             SearchHit[] searchHits = hits.getHits();
-
             for (SearchHit hit : searchHits) {
                 log.debug(hit.getSourceAsString());
                 UniqueWikiVO uniqueWikiVO = JSON.parseObject(hit.getSourceAsString(), UniqueWikiVO.class);
@@ -685,14 +670,13 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
             kmSearchResultVO.setPage(resultVOPage);
             kmSearchResultVO.setSuccess(true);
         }
-
-
         return kmSearchResultVO;
     }
 
     private List<WikiVO> retrieveDocDbInfo(List<UniqueWikiVO> uniqueWikiVOList){
-        if(uniqueWikiVOList == null || uniqueWikiVOList.isEmpty())
+        if(uniqueWikiVOList == null || uniqueWikiVOList.isEmpty()){
             return Collections.EMPTY_LIST;
+        }
         //get info from DB
         List<String> docIdList = new ArrayList<>();
         uniqueWikiVOList.forEach(e->{docIdList.add(e.getDocId());});
@@ -711,18 +695,6 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
             return wikiVOList;
         }
 
-    private float getContentSearchBoost() {
-        return 1;
-    }
-
-    private float getKeywordSearchBoost() {
-        return 1;
-    }
-
-    private float getTitleSearchBoost() {
-        return 1;
-    }
-
 
     @Override
     public List<String> hotTopicReport()  {
@@ -740,8 +712,6 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
         return result;
     }
 
-
-
     private void saveToEs(WikiDTO wikiDTO) {
         try {
             //插入数据，index不存在则自动根据匹配到的template创建。index没必要每天创建一个，如果是为了灵活管理，最低建议每月一个 yyyyMM。
@@ -756,8 +726,9 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
             if (!response.status().equals(RestStatus.CREATED)) {
                 log.error("入库ES发生错误，返回码:" + response.status().toString() );
             }
-            else
+            else{
                 log.debug("搜索记录入库ES成功");
+            }
         }
         catch (Exception e){
             log.error("入库ES发生错误" ,e );
