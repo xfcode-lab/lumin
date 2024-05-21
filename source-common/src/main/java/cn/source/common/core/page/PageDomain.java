@@ -4,16 +4,16 @@ import cn.source.common.utils.StringUtils;
 
 /**
  * 分页数据
- * 
+ *
  * @author ruoyi
  */
 public class PageDomain
 {
     /** 当前记录起始索引 */
-    private Integer pageNum;
+    private Integer pageNum=1;
 
     /** 每页显示记录数 */
-    private Integer pageSize;
+    private Integer pageSize=10;
 
     /** 排序列 */
     private String orderByColumn;
