@@ -12,7 +12,7 @@ public abstract class KmSearchBaseService {
     public static String KMSearchRecordIndexAliasName = "log_km_search_record_alias";
     public static String KMSearchRecordIndexName = "log_km_search_record";
     public static Integer SaveTimeOutMinutes = 1;     //1分钟
-    public static String SearchTermSeprator = " + ";
+    public static String SearchTermSplit = " + ";
     public static Integer SaveTimeOutHours = 1;     //1小时
 
 

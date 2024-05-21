@@ -387,7 +387,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
         String paramPath = "";
         //1、分类为必需条件 用filter
         if (queryUniqueWikiVO.getCategory() != null) {
-            paramPath = SearchTermSeprator + "分类: ";
+            paramPath = SearchTermSplit + "分类: ";
             List<String> categorys = queryUniqueWikiVO.getCategory();
             for (int i = 0; i < categorys.size(); i++) {
 //                paramPath = paramPath.concat(dictUtils.getDicText("km_dict_category", categorys.get(i)));
@@ -402,7 +402,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
 
         //2、标题检索 高级用must，高级用should
         if (queryUniqueWikiVO.getTitle() != null && !queryUniqueWikiVO.getTitle().isEmpty()) {
-            paramPath = SearchTermSeprator + "标题: " + queryUniqueWikiVO.getTitle() +  paramPath;
+            paramPath = SearchTermSplit + "标题: " + queryUniqueWikiVO.getTitle() +  paramPath;
             keywords.add(queryUniqueWikiVO.getTitle());
             wiki.setTitle(queryUniqueWikiVO.getTitle());
             if(queryUniqueWikiVO.getAdvanceSearch() != null && queryUniqueWikiVO.getAdvanceSearch() == 1) {
@@ -425,10 +425,10 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
             if((queryUniqueWikiVO.getTitle() != null && !queryUniqueWikiVO.getTitle().isEmpty()
                     && keywordString.equals(queryUniqueWikiVO.getTitle()))
                     || queryUniqueWikiVO.getAdvanceSearch()!=1){
-                paramPath = SearchTermSeprator + "关键字" + paramPath;
+                paramPath = SearchTermSplit + "关键字" + paramPath;
             }
             else{
-                paramPath = SearchTermSeprator + "关键字: " + keywordString + paramPath ;
+                paramPath = SearchTermSplit + "关键字: " + keywordString + paramPath ;
             }
 
             keywords.addAll(queryUniqueWikiVO.getKeywords().subList(0, queryUniqueWikiVO.getKeywords().size()));
@@ -456,10 +456,10 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
             if((keywordString != null && !keywordString.isEmpty()
                     && keywordString.equals(queryUniqueWikiVO.getContent()))
                     ||  queryUniqueWikiVO.getAdvanceSearch()!=1){
-                paramPath = SearchTermSeprator + "全文" + paramPath;
+                paramPath = SearchTermSplit + "全文" + paramPath;
             }
             else {
-                paramPath = SearchTermSeprator + "全文: " + queryUniqueWikiVO.getContent() + paramPath ;
+                paramPath = SearchTermSplit + "全文: " + queryUniqueWikiVO.getContent() + paramPath ;
             }
             keywords.add(queryUniqueWikiVO.getContent());
             wiki.setContent(queryUniqueWikiVO.getContent());
@@ -487,14 +487,14 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
 
         //5、发布时间检索 用filter
         if (parameterMap.containsKey("pubTimeEnd")) {
-            paramPath = SearchTermSeprator + "发布时间结束: " + queryUniqueWikiVO.getPublicEndTime() + paramPath ;
+            paramPath = SearchTermSplit + "发布时间结束: " + queryUniqueWikiVO.getPublicEndTime() + paramPath ;
             boolQueryBuilder.filter().add(
                     QueryBuilders
                             .rangeQuery("pubTime")
                             .lte(queryUniqueWikiVO.getPublicEndTime()));
         }
         if (parameterMap.containsKey("pubTimeStart")) {
-            paramPath = SearchTermSeprator + "发布时间开始: " + queryUniqueWikiVO.getPublicBeginTime() + paramPath ;
+            paramPath = SearchTermSplit + "发布时间开始: " + queryUniqueWikiVO.getPublicBeginTime() + paramPath ;
             boolQueryBuilder.filter().add(
                     QueryBuilders
                             .rangeQuery("pubTime")
@@ -510,7 +510,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
                 tmpSource=source.get(i);
                 tmpSource = tmpSource.concat(",");
             }
-            paramPath =  SearchTermSeprator + "来源: " + tmpSource.substring(0, tmpSource.length() - 1) +  paramPath ;
+            paramPath =  SearchTermSplit + "来源: " + tmpSource.substring(0, tmpSource.length() - 1) +  paramPath ;
             boolQueryBuilder
                     .filter()
                     .add(QueryBuilders.termsQuery("source", source));
@@ -525,7 +525,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
                 tmpBusinessType =businessTypes.get(i);
                 tmpBusinessType = tmpBusinessType.concat(",");
             }
-            paramPath =  SearchTermSeprator + "业务类型: " + tmpBusinessType.substring(0, tmpBusinessType.length() - 1) + paramPath  ;
+            paramPath =  SearchTermSplit + "业务类型: " + tmpBusinessType.substring(0, tmpBusinessType.length() - 1) + paramPath  ;
             boolQueryBuilder
                     .filter()
                     .add(QueryBuilders.termsQuery("businessTypes", businessTypes));
@@ -540,7 +540,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
                 tmpVersion = versions.get(i);
                 tmpVersion = tmpVersion.concat(",");
             }
-            paramPath = SearchTermSeprator + "版本: " +  tmpVersion.substring(0, tmpVersion.length() - 1) + paramPath ;
+            paramPath = SearchTermSplit + "版本: " +  tmpVersion.substring(0, tmpVersion.length() - 1) + paramPath ;
             boolQueryBuilder
                     .filter()
                     .add(QueryBuilders.termsQuery("versions", versions));
@@ -562,7 +562,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
 
                 tmpTopicCodes = tmpTopicCodes.concat(",");
             }
-            paramPath = SearchTermSeprator + "专题: " + tmpTopicCodes.substring(0, tmpTopicCodes.length() - 1) + paramPath ;
+            paramPath = SearchTermSplit + "专题: " + tmpTopicCodes.substring(0, tmpTopicCodes.length() - 1) + paramPath ;
 
             boolQueryBuilder
                     .filter()
@@ -571,7 +571,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
 
         //10、文号，（前缀模糊匹配） 用filter
         if(queryUniqueWikiVO.getFileNo() != null && !queryUniqueWikiVO.getFileNo().isEmpty()){
-            paramPath = SearchTermSeprator + "文号: " + queryUniqueWikiVO.getFileNo() + paramPath  ;
+            paramPath = SearchTermSplit + "文号: " + queryUniqueWikiVO.getFileNo() + paramPath  ;
             boolQueryBuilder
                     .filter()
                     .add(QueryBuilders.wildcardQuery("fileNo", queryUniqueWikiVO.getFileNo()));
