@@ -270,7 +270,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
 
         SearchResponse searchResponse = restHighLevelClient.search(searchRequest, RequestOptions.DEFAULT);
         if(searchResponse.status() != RestStatus.OK || searchResponse.getHits().getTotalHits().value<=0){
-            kmSearchResultVO.setKmSearchResultVOPage(resultVOPage);
+            kmSearchResultVO.setPage(resultVOPage);
             kmSearchResultVO.setSuccess(true);
         }
         else {
@@ -305,7 +305,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
             resultVOPage.setTotal(hits.getTotalHits().value);
 //            resultVOPage.setHitCount(hits.getTotalHits().value > 0);
 
-            kmSearchResultVO.setKmSearchResultVOPage(resultVOPage);
+            kmSearchResultVO.setPage(resultVOPage);
             kmSearchResultVO.setSuccess(true);
         }
 
@@ -645,7 +645,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
             e.printStackTrace();
         }
         if(searchResponse.status() != RestStatus.OK || searchResponse.getHits().getTotalHits().value<=0){
-            kmSearchResultVO.setKmSearchResultVOPage(resultVOPage);
+            kmSearchResultVO.setPage(resultVOPage);
             kmSearchResultVO.setSuccess(true);
         }
         else {
@@ -675,7 +675,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
             //set page
             resultVOPage.setTotal(hits.getTotalHits().value);
 
-            kmSearchResultVO.setKmSearchResultVOPage(resultVOPage);
+            kmSearchResultVO.setPage(resultVOPage);
             kmSearchResultVO.setSuccess(true);
         }
 

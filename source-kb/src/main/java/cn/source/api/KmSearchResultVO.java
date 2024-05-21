@@ -12,6 +12,6 @@ import java.util.List;
 public class KmSearchResultVO<T> implements Serializable {
     private boolean success;
     private List<String>  paramPath;
-    private IPage<T> kmSearchResultVOPage;
+    private IPage<T> page;
     private String message;
 }

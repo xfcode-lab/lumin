@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.*;
 import io.swagger.annotations.ApiOperation;
 
 @RestController
-@RequestMapping("/km/searcher")
+@RequestMapping("/searcher")
 @Slf4j
 public class KmSearchController extends BaseController {
 	@Autowired
@@ -43,8 +43,8 @@ public class KmSearchController extends BaseController {
 	 }
 
 
-	@ApiOperation(value="km_doc-普通检索")
-	@GetMapping(value = "/searchDoc")
+	@ApiOperation(value="普通检索")
+	@GetMapping(value = "/search")
 	public AjaxResult searchDoc(QueryUniqueWikiVO queryUniqueWikiVO,
 								@RequestParam(name="pageNo", defaultValue="1") Integer pageNo,
 								@RequestParam(name="pageSize", defaultValue="10") Integer pageSize,
@@ -54,7 +54,7 @@ public class KmSearchController extends BaseController {
 						KmStringUtils.splitStrListToList(
 								queryUniqueWikiVO.getKeywords()));
 			}
-			Page<WikiVO> page = new Page<WikiVO>(pageNo, pageSize);
+			Page<WikiVO> page = new Page<>(pageNo, pageSize);
 			KmSearchResultVO kmSearchResultVO = kmSearchRecordService.searchESKmDoc(page, queryUniqueWikiVO, req);
 		return AjaxResult.success(kmSearchResultVO);
 	}
@@ -67,8 +67,8 @@ public class KmSearchController extends BaseController {
 	 * @param checkType
 	 * @功能描述 传入指定的indexid，列出相似的文档
 	 */
-	@ApiOperation(value="km_doc-排重检索")
-	@GetMapping(value = "/docDPCheck")
+	@ApiOperation(value="排重检索")
+	@GetMapping(value = "/search/distinct")
 	public AjaxResult docDPCheck(String docId,String checkType,
 								@RequestParam(name="pageNo", defaultValue="1") Integer pageNo,
 								@RequestParam(name="pageSize", defaultValue="10") Integer pageSize,
