@@ -11,8 +11,9 @@ public class KmStringUtils {
         String result = "";
         if(stringList != null & stringList.size()>0) {
             for (int i = 0; i < stringList.size(); i++) {
-                if(stringList.get(i) != null && stringList.get(i).length()>0)
+                if(stringList.get(i) != null && stringList.get(i).length()>0){
                     result = result + stringList.get(i) + ",";
+                }
             }
             if(result.length()>0)
                 result = result.substring(0,result.length()-1);
@@ -25,21 +26,19 @@ public class KmStringUtils {
         for (int i = 0; i < sourceList.size(); i++) {
             resultList.addAll(splitStringToList(sourceList.get(i)));
         }
-
         return resultList;
     }
 
     //更换其他字符或空格为","，最后得到string数组
     public static List<String> splitStringToList(String source){
         List<String> resultList = new ArrayList<>();
-        List<String> tmptList = new ArrayList<>();
-        //String regExpress = "-~!@#%&_`=}:\"<>]\\\\;\'/\\$\\(\\)\\*\\+\\.\\[\\?\\\\\\^\\{\\|";
+        List<String> tempList = new ArrayList<>();
         String regExpress = "[<~!@#%&_`=}:\">\\;'/\\$\\(\\)\\*\\+\\.\\[\\?\\\\\\^\\{\\|\\-\\]]";
         if(source !=null && source.length()>0){
             source = source.replaceAll(regExpress,",")
                     .replace(" ",",");
-            tmptList = Arrays.asList(source.split(","));
-            tmptList.forEach((e)->{
+            tempList = Arrays.asList(source.split(","));
+            tempList.forEach((e)->{
                 if(!e.isEmpty()){
                     resultList.add(e);
                 }

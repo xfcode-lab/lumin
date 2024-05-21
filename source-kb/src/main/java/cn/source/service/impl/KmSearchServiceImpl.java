@@ -610,8 +610,8 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
         highlightBuilder.postTags("</span>");
         searchSourceBuilder.highlighter(highlightBuilder);
 
-        //分页
-        long from = page.getCurrent() < 1 ? 0 : page.getSize() *(page.getCurrent()- 1) ;   //注意分页的坑，from要从0开始
+        //分页，注意分页的坑，from要从0开始
+        long from = page.getCurrent() < 1 ? 0 : page.getSize() *(page.getCurrent()- 1) ;
         long size = page.getSize() > 100 ? 100 : page.getSize();
         size = size < 0 ? 10 : size;
         searchSourceBuilder.from((int) from);
