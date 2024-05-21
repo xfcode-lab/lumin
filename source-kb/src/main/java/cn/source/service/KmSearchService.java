@@ -6,9 +6,6 @@ import cn.source.api.KmSearchResultVO;
 import cn.source.api.WikiVO;
 import cn.source.api.WikiTree;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-
-import javax.servlet.http.HttpServletRequest;
-import java.io.IOException;
 import java.util.List;
 
 public interface KmSearchService{
