@@ -3,10 +3,10 @@ package cn.source.api;
 import lombok.Data;
 
 /**
- * @Author qinfeng
- * @Date 2020/2/19 12:01
+ * @Author guanxf
+ * @Date 2022/05/21 12:01
  * @Description:
- * @Version 1.0
+ * @Version 1.1
  */
 @Data
 public class WikiTree {
