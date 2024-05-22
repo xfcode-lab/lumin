@@ -8,9 +8,8 @@ import java.util.Date;
 
 public abstract class KmSearchBaseService {
     public static Integer SearchTimeOutSeconds = 10;     //秒
-    public static String DocIndexAliasName = "km_doc_alias";
-    public static String KMSearchRecordIndexAliasName = "log_km_search_record_alias";
-    public static String KMSearchRecordIndexName = "log_km_search_record";
+    public static String LogKbWikiAliasName = "log_kb_wiki_alias";
+    public static String LogKbWikiAlias = "log_kb_wiki";
     public static Integer SaveTimeOutMinutes = 1;     //1分钟
     public static String SearchTermSplit = " + ";
     public static Integer SaveTimeOutHours = 1;     //1小时

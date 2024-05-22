@@ -21,4 +21,6 @@ public interface KmSearchService{
     KmSearchResultVO checkDuplicateESKmDoc(Page<WikiVO> page, QueryUniqueWikiVO queryUniqueWikiVO);
 
     UniqueWikiVO getEsDocByDocId(String indexId);
+
+    void initWikiTemplate();
 }

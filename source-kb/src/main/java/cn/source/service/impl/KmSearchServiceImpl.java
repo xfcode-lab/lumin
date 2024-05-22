@@ -1,5 +1,6 @@
 package cn.source.service.impl;
 
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DatePattern;
 import cn.hutool.json.JSONConfig;
 import cn.hutool.json.JSONObject;
@@ -9,11 +10,11 @@ import cn.source.domain.Wiki;
 import cn.source.api.WikiTree;
 import cn.source.service.KmSearchBaseService;
 import cn.source.service.KmSearchService;
-import cn.source.service.WikiService;
 import cn.source.utils.KmStringUtils;
 import com.alibaba.fastjson2.JSON;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.extern.slf4j.Slf4j;
+import org.elasticsearch.action.admin.indices.alias.Alias;
 import org.elasticsearch.action.delete.DeleteRequest;
 import org.elasticsearch.action.delete.DeleteResponse;
 import org.elasticsearch.action.index.IndexRequest;
@@ -21,14 +22,20 @@ import org.elasticsearch.action.index.IndexResponse;
 import org.elasticsearch.action.search.SearchRequest;
 import org.elasticsearch.action.search.SearchResponse;
 import org.elasticsearch.action.support.WriteRequest;
+import org.elasticsearch.action.support.master.AcknowledgedResponse;
 import org.elasticsearch.action.update.UpdateRequest;
 import org.elasticsearch.action.update.UpdateResponse;
 import org.elasticsearch.client.RequestOptions;
 import org.elasticsearch.client.RestHighLevelClient;
 import org.elasticsearch.client.indices.AnalyzeRequest;
 import org.elasticsearch.client.indices.AnalyzeResponse;
+import org.elasticsearch.client.indices.IndexTemplatesExistRequest;
+import org.elasticsearch.client.indices.PutIndexTemplateRequest;
+import org.elasticsearch.common.settings.Settings;
 import org.elasticsearch.common.text.Text;
 import org.elasticsearch.common.unit.TimeValue;
+import org.elasticsearch.common.xcontent.XContentBuilder;
+import org.elasticsearch.common.xcontent.XContentFactory;
 import org.elasticsearch.common.xcontent.XContentType;
 import org.elasticsearch.index.query.BoolQueryBuilder;
 import org.elasticsearch.index.query.QueryBuilder;
@@ -61,8 +68,7 @@ import java.util.concurrent.TimeUnit;
 public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearchService {
     @Autowired
     private RestHighLevelClient restHighLevelClient;
-    @Autowired
-    private WikiService wikiService;
+
     public void saveSearch(String keyword, String title, String content, String topicCode, String ip){
         Wiki wiki = new Wiki();
         String userId="";
@@ -78,12 +84,11 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
         String keywordString = "";
         if(content != null) keywordString += content;
         if(title != null) keywordString = keywordString + "," + title;
-        List<String> paramKeywordList = getIkAnalyzeSearchTerms(keywordString);
+     /*   List<String> paramKeywordList = getIkAnalyzeSearchTerms(keywordString);
         //keyword不做分词
         if(keyword != null)
             paramKeywordList.add(keyword);
-        wiki.setKeywords(KmStringUtils.concatListToString(paramKeywordList));
-        wikiService.save(wiki);
+        wiki.setKeywords(KmStringUtils.concatListToString(paramKeywordList));*/
         //入库ES
         saveToEs(convertToEsVo(wiki));
     }
@@ -106,7 +111,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
 
         SearchRequest searchRequest = new SearchRequest();
         searchRequest.source(searchSourceBuilder);
-        searchRequest.indices(KMSearchRecordIndexAliasName);
+        searchRequest.indices(LogKbWikiAliasName);
 
 
         List<String> result = new ArrayList<>();
@@ -149,7 +154,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
 
         SearchRequest searchRequest = new SearchRequest();
         searchRequest.source(searchSourceBuilder);
-        searchRequest.indices(KMSearchRecordIndexAliasName);
+        searchRequest.indices(LogKbWikiAliasName);
 
         SearchResponse searchResponse = null;
         try {
@@ -243,8 +248,8 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
             searchSourceBuilder.highlighter(highlightBuilder);
         }
 
-        //分页
-        long from = page.getCurrent() < 1 ? 0 : page.getSize() *(page.getCurrent()- 1) ;   //注意分页的坑，from要从0开始
+        //注意分页的坑，from要从0开始
+        long from = page.getCurrent() < 1 ? 0 : page.getSize() *(page.getCurrent()- 1) ;
         long size = page.getSize() > 100 ? 100 : page.getSize();
         size = size < 0 ? 10 : size;
         searchSourceBuilder.from((int) from);
@@ -260,7 +265,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
 
         SearchRequest searchRequest = new SearchRequest();
         searchRequest.source(searchSourceBuilder);
-        searchRequest.indices(DocIndexAliasName);
+        searchRequest.indices(LogKbWikiAliasName);
 
         SearchResponse searchResponse = null;
         try {
@@ -473,14 +478,14 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
 
 
         //5、发布时间检索 用filter
-        if (parameterMap.containsKey("pubTimeEnd")) {
+        if (parameterMap.containsKey("publicEndTime")) {
             paramPath = SearchTermSplit + "发布时间结束: " + queryUniqueWikiVO.getPublicEndTime() + paramPath ;
             boolQueryBuilder.filter().add(
                     QueryBuilders
                             .rangeQuery("pubTime")
                             .lte(queryUniqueWikiVO.getPublicEndTime()));
         }
-        if (parameterMap.containsKey("pubTimeStart")) {
+        if (parameterMap.containsKey("publicBeginTime")) {
             paramPath = SearchTermSplit + "发布时间开始: " + queryUniqueWikiVO.getPublicBeginTime() + paramPath ;
             boolQueryBuilder.filter().add(
                     QueryBuilders
@@ -570,9 +575,9 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
 
 
         //11、发布状态必须为1
-        boolQueryBuilder
+       /* boolQueryBuilder
                 .filter()
-                .add(QueryBuilders.termQuery("releaseFlag",1));
+                .add(QueryBuilders.termQuery("releaseFlag",1));*/
 
         //排序，对字典文本字段，去掉后缀
         if(queryUniqueWikiVO.getColumn() != null
@@ -593,7 +598,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
 
         // highlight field 仅对title
         HighlightBuilder highlightBuilder = new HighlightBuilder().field("title").requireFieldMatch(false);
-        highlightBuilder.preTags("<span style=\"color:blue\">");
+        highlightBuilder.preTags("<span style=\"color:red\">");
         highlightBuilder.postTags("</span>");
         searchSourceBuilder.highlighter(highlightBuilder);
 
@@ -614,7 +619,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
 
         SearchRequest searchRequest = new SearchRequest();
         searchRequest.source(searchSourceBuilder);
-        searchRequest.indices(DocIndexAliasName);
+        searchRequest.indices(LogKbWikiAliasName);
 
         log.debug(searchRequest.source().toString());
         //保存session，以便在结果中查询以及记录日志
@@ -716,7 +721,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
         try {
             //插入数据，index不存在则自动根据匹配到的template创建。index没必要每天创建一个，如果是为了灵活管理，最低建议每月一个 yyyyMM。
             String indexSuffix =formatDateyyyyMM(new Date());
-            IndexRequest indexRequest = new IndexRequest(KMSearchRecordIndexName + "_" + indexSuffix);
+            IndexRequest indexRequest = new IndexRequest(LogKbWikiAlias + "_" + indexSuffix);
             indexRequest.timeout(TimeValue.timeValueHours(SaveTimeOutMinutes));
             indexRequest.setRefreshPolicy(WriteRequest.RefreshPolicy.IMMEDIATE);
             indexRequest.source(new JSONObject(wikiDTO,
@@ -727,7 +732,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
                 log.error("入库ES发生错误，返回码:" + response.status().toString() );
             }
             else{
-                log.debug("搜索记录入库ES成功");
+                log.info("记录入库ES成功");
             }
         }
         catch (Exception e){
@@ -748,7 +753,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
                 searchSourceBuilder.timeout(new TimeValue(SearchTimeOutSeconds, TimeUnit.SECONDS));
                 SearchRequest searchRequest = new SearchRequest();
                 searchRequest.source(searchSourceBuilder);
-                searchRequest.indices(DocIndexAliasName);
+                searchRequest.indices(LogKbWikiAliasName);
 
                 SearchResponse searchResponse = restHighLevelClient.search(searchRequest, RequestOptions.DEFAULT);
                 if(searchResponse.status() != RestStatus.OK){
@@ -791,7 +796,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
                 searchSourceBuilder.timeout(new TimeValue(SearchTimeOutSeconds, TimeUnit.SECONDS));
                 SearchRequest searchRequest = new SearchRequest();
                 searchRequest.source(searchSourceBuilder);
-                searchRequest.indices(DocIndexAliasName);
+                searchRequest.indices(LogKbWikiAliasName);
 
                 SearchResponse searchResponse = restHighLevelClient.search(searchRequest, RequestOptions.DEFAULT);
                 if(searchResponse.status() != RestStatus.OK){
@@ -804,7 +809,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
                     }
                     else{
                         //更新ES记录
-                        UpdateRequest updateRequest = new UpdateRequest(DocIndexAliasName,indexId);
+                        UpdateRequest updateRequest = new UpdateRequest(LogKbWikiAliasName,indexId);
                         updateRequest.timeout(TimeValue.timeValueHours(SaveTimeOutHours));
                         updateRequest.doc(new JSONObject(uniqueWikiVO,
                                         new JSONConfig().setDateFormat(DatePattern.NORM_DATE_PATTERN)).toString()
@@ -843,6 +848,55 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
         }
     }
 
+    @Override
+    public void initWikiTemplate()  {
+        try {
+            if(checkTemplateExists(LogKbWikiAlias)){
+                log.info("索引已经存在");
+                return;
+            }
+
+            PutIndexTemplateRequest request = new PutIndexTemplateRequest(LogKbWikiAlias);
+            request.alias(new Alias(LogKbWikiAliasName));
+            request.patterns(CollUtil.newArrayList(LogKbWikiAlias + "*"));
+            request.settings(Settings.builder()
+                    .put("index.refresh_interval", "60s")
+                    .put("index.translog.durability", "async")
+                    .put("index.translog.sync_interval", "600s")
+                    .put("index.number_of_shards", "2")
+                    .put("index.number_of_replicas", "0")
+                    .put("index.max_result_window", "10000"));
+            XContentBuilder jsonMapping = XContentFactory.jsonBuilder();
+            jsonMapping.startObject().startObject("properties")
+                    .startObject("title").field("type", "text").field("analyzer", "ik_smart").endObject()
+                    .startObject("content").field("type", "text").field("analyzer", "ik_smart").endObject()
+                    .startObject("keywords").field("type", "text").field("analyzer", "ik_smart").endObject()
+                    .startObject("keywordsMax").field("type", "keyword").endObject()
+                    .startObject("topicCodes").field("type", "keyword").endObject()
+                    .startObject("createBy").field("type", "keyword").endObject()
+                    .startObject("createTime").field("type", "date").field("format", "yyyy-MM-dd HH:mm:ss").endObject()
+                    .startObject("sourceIp").field("type", "ip").endObject()
+                    .endObject().endObject();
+            request.mapping(jsonMapping);
+            request.create(false);
+            AcknowledgedResponse response = restHighLevelClient.indices().putTemplate(request, RequestOptions.DEFAULT);
+            if (response.isAcknowledged()) {
+                log.info("创建模版成功!");
+            } else {
+                log.error("创建模版失败!");
+            }
+        }catch (Exception e){
+            log.error("创建模版失败,请检查es连接");
+        }
+    }
+
+    private  boolean checkTemplateExists(String templateName)throws IOException {
+        IndexTemplatesExistRequest request = new IndexTemplatesExistRequest(templateName);
+        boolean response = restHighLevelClient.indices().existsTemplate(request, RequestOptions.DEFAULT);
+        return response;
+    }
+
+
     private void deleteDocFromEs(String indexId){
         try {
             SearchSourceBuilder searchSourceBuilder = new SearchSourceBuilder();
@@ -853,7 +907,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
             searchSourceBuilder.timeout(new TimeValue(SearchTimeOutSeconds, TimeUnit.SECONDS));
             SearchRequest searchRequest = new SearchRequest();
             searchRequest.source(searchSourceBuilder);
-            searchRequest.indices(DocIndexAliasName);
+            searchRequest.indices(LogKbWikiAliasName);
 
             SearchResponse searchResponse = restHighLevelClient.search(searchRequest, RequestOptions.DEFAULT);
             if(searchResponse.status() != RestStatus.OK){
@@ -866,7 +920,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
 //                    return Result.OK();
                 }
                 else{
-                    DeleteRequest deleteRequest = new DeleteRequest(DocIndexAliasName,indexId);
+                    DeleteRequest deleteRequest = new DeleteRequest(LogKbWikiAliasName,indexId);
                     deleteRequest.timeout(TimeValue.timeValueHours(SaveTimeOutHours));
                     deleteRequest.setRefreshPolicy(WriteRequest.RefreshPolicy.IMMEDIATE);
                     DeleteResponse deleteResponse = restHighLevelClient.delete(deleteRequest,RequestOptions.DEFAULT);
@@ -884,7 +938,7 @@ public class KmSearchServiceImpl extends KmSearchBaseService implements KmSearch
     }
 
     public List<String> getIkAnalyzeSearchTerms(String searchContent){
-        AnalyzeRequest analyzeRequest = AnalyzeRequest.withIndexAnalyzer(DocIndexAliasName,
+        AnalyzeRequest analyzeRequest = AnalyzeRequest.withIndexAnalyzer(LogKbWikiAliasName,
                 "ik_smart",searchContent);
         List<String> result = new ArrayList<>();
         try {

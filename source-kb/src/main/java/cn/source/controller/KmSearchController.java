@@ -27,10 +27,20 @@ public class KmSearchController extends BaseController {
 	private KmSearchService kmSearchRecordService;
 
 	@ApiOperation(value="普通检索")
-	@GetMapping(value = "/search")
-	public AjaxResult search(QueryUniqueWikiVO queryUniqueWikiVO,
-							 PageDomain pageQuery,
-								HttpServletRequest req){
+	@GetMapping
+	public AjaxResult search(String q, PageDomain pageQuery){
+		Page<WikiVO> page = new Page<WikiVO>(pageQuery.getPageNum(), pageQuery.getPageSize());
+		QueryUniqueWikiVO queryUniqueWikiVO=new QueryUniqueWikiVO();
+		queryUniqueWikiVO.setAdvanceSearch(1);
+		queryUniqueWikiVO.setTitle(q);
+		KmSearchResultVO kmSearchResultVO = kmSearchRecordService.searchESKmDoc(page, queryUniqueWikiVO);
+		return AjaxResult.success(kmSearchResultVO);
+	}
+
+	@ApiOperation(value="高级检索")
+	@GetMapping("/advance")
+	public AjaxResult searchAdvance(QueryUniqueWikiVO queryUniqueWikiVO,
+							 PageDomain pageQuery){
 			if(queryUniqueWikiVO.getKeywords() !=null && queryUniqueWikiVO.getKeywords().size() >0) {
 				queryUniqueWikiVO.setKeywords(
 						KmStringUtils.splitStrListToList(
@@ -47,7 +57,7 @@ public class KmSearchController extends BaseController {
 	 * @功能描述 传入指定的indexid，列出相似的文档
 	 */
 	@ApiOperation(value="排重检索")
-	@GetMapping(value = "/search/distinct")
+	@GetMapping(value = "/distinct")
 	public AjaxResult searchDistinct(String docId, String checkType, PageDomain pageQuery,
 									 HttpServletRequest req) throws IOException {
 			QueryUniqueWikiVO queryUniqueWikiVO = new QueryUniqueWikiVO();
