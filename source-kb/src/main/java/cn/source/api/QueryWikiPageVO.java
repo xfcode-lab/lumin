@@ -1,5 +1,6 @@
 package cn.source.api;
 
+import cn.source.api.page.CleanPage;
 import lombok.Data;
 import lombok.ToString;
 import java.io.Serializable;
@@ -7,9 +8,9 @@ import java.util.List;
 
 @Data
 @ToString
-public class QueryUniqueWikiVO implements Serializable {
-
-    //高级检索标识 0-普通 1-高级
+public class QueryWikiPageVO extends CleanPage implements Serializable {
+    private String q;
+    //高级检索标识
     private Integer advanceSearch;
 
     private Integer withinSearch;

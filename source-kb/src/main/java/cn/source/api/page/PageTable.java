@@ -1,4 +1,4 @@
-package cn.source.api;
+package cn.source.api.page;
 
 import cn.source.common.constant.HttpStatus;
 import cn.source.common.core.page.TableDataInfo;

@@ -20,21 +20,20 @@ import org.springframework.context.annotation.Configuration;
 @EnableConfigurationProperties(ElasticsearchConfig.class)
 @Data
 public class ElasticsearchConfig {
-    private String masterHost;
+    private String  masterHost;
     private Integer masterPort;
-    private boolean masterAuth;
+    private boolean enableAuth;
     private String masterUserName;
-    private String masterUserPwd;
+    private String masterPassword;
     @Bean
     public RestHighLevelClient restHighLevelClient() {
         HttpHost host=new HttpHost(masterHost, masterPort, HttpHost.DEFAULT_SCHEME_NAME);
         RestClientBuilder builder=RestClient.builder(host);
-        if(masterAuth) {
+        if(enableAuth) {
             CredentialsProvider credentialsProvider = new BasicCredentialsProvider();
-            credentialsProvider.setCredentials(AuthScope.ANY, new UsernamePasswordCredentials(masterUserName, masterUserPwd));
+            credentialsProvider.setCredentials(AuthScope.ANY, new UsernamePasswordCredentials(masterUserName, masterPassword));
             builder.setHttpClientConfigCallback(f -> f.setDefaultCredentialsProvider(credentialsProvider));
         }
-
         return new RestHighLevelClient( builder);
     }
 }

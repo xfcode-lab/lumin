@@ -31,4 +31,5 @@ public class Wiki implements Serializable {
     @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
     @ApiModelProperty(value = "createTime")
     private Date createTime;
+    private String indexId;
 }

@@ -1,15 +1,13 @@
 package cn.source.controller;
 
-import cn.source.api.WikiVO;
+import cn.source.api.vo.CreateWikiVO;
+import cn.source.api.vo.QueryWikiPageVO;
 import cn.source.common.core.controller.BaseController;
 import cn.source.common.core.domain.AjaxResult;
-import cn.source.common.core.page.PageDomain;
 import cn.source.common.core.page.TableDataInfo;
 import cn.source.domain.Wiki;
-import cn.source.api.PageTable;
-import cn.source.service.KmSearchService;
+import cn.source.api.page.PageTable;
 import cn.source.service.WikiService;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -25,44 +23,37 @@ public class WikiController extends BaseController {
 	private WikiService wikiService;
 	/**
 	 * 分页列表查询
-	 * @param wiki
-	 * @param pageQuery
 	 * @return
 	 */
 	@ApiOperation(value="分页列表查询")
 	@GetMapping
-	public TableDataInfo<?> queryPageList(Wiki wiki,
-										  PageDomain pageQuery) {
-		LambdaQueryWrapper<Wiki> queryWrapper = new LambdaQueryWrapper<>();
-		Page<Wiki> page = new Page<>(pageQuery.getPageNum(), pageQuery.getPageSize());
-		Page<Wiki> pageList = wikiService.page(page, queryWrapper);
+	public TableDataInfo<?> queryPageList(QueryWikiPageVO page) {
+		Page<Wiki> pageList = wikiService.getPage(page);
 		return  PageTable.getPageTable(pageList);
 	}
 
 	/**
 	 *   添加
 	 *
-	 * @param wiki
+	 * @param createWikiVO
 	 * @return
 	 */
 	@ApiOperation(value="添加")
 	@PostMapping
-	public AjaxResult add(@RequestBody Wiki wiki) {
-		wikiService.saveToEs(wiki);
+	public AjaxResult add(@RequestBody CreateWikiVO createWikiVO) {
+		wikiService.save(createWikiVO);
 		return success();
 	}
 
 	/**
 	 *  编辑
-	 *
-	 * @param wiki
+	 * @param createWikiVO
 	 * @return
 	 */
 	@ApiOperation(value="编辑")
 	@PutMapping("/{id}")
-	public AjaxResult edit(@PathVariable("id") Long id,@RequestBody Wiki wiki) {
-		wiki.setId(id);
-		wikiService.saveToEs(wiki);
+	public AjaxResult edit(@PathVariable("id") Long id,@RequestBody CreateWikiVO createWikiVO) {
+		wikiService.updateById(id,createWikiVO);
 		return success();
 	}
 
@@ -75,7 +66,7 @@ public class WikiController extends BaseController {
 	@ApiOperation(value="通过id删除")
 	@DeleteMapping("/{id}")
 	public AjaxResult delete(@PathVariable("id") Long id) {
-		wikiService.removeById(id);
+		wikiService.deleteById(id);
 		return success();
 	}
 

@@ -1,6 +1,6 @@
 package cn.source.config;
 
-import cn.source.service.KmSearchService;
+import cn.source.service.EsService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -12,9 +12,9 @@ import org.springframework.stereotype.Component;
 @Order(1) //指定顺序
 public class EsTemplateInitiator implements CommandLineRunner {
     @Autowired
-    private KmSearchService kmSearchService;
+    private EsService esService;
     @Override
-    public void run(String... args) throws Exception {
-        kmSearchService.initWikiTemplate();
+    public void run(String... args)  {
+        esService.initWikiTemplate();
     }
 }
