@@ -4,8 +4,11 @@
 <h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">pit v3.0.0</h1>
 <h4 align="center">pit-开源的标准化企业级系统开发平台</h4>
 
-### 平台简介
+## 一、平台简介
 pit是居于Java开发的一套开源的企业级系统开发平台,其核心设计目标是让系统开发标准化、知识产权自主可控。具备学习简单、易扩展、易维护的特点。帮企业快速构建高质量的业务系统。
+
+### 二、技术架构
+
 #### 1.服务端介绍
 * 后端采用Spring Boot、Mybatis、Spring Security、Redis & Jwt。
 * 使用Flowable、Bpmn.io实现工作流。
@@ -37,8 +40,9 @@ pit是居于Java开发的一套开源的企业级系统开发平台,其核心设
 * 支持gpt，将gpt应用到项目中，方便用户编写总结报告、图片、视频等操作。
 
 
-### 内置系统功能
+### 三、功能介绍
 
+#### 1.web端介绍
 1.  用户管理：用户是系统操作者，该功能主要完成系统用户配置。
 2.  部门管理：配置系统组织机构（公司、部门、小组），树结构展现支持数据权限。
 3.  数据管理：配置系统用户的数据权限，如只能查看自己的数据，查看本部门的数据，查看所有数据。
@@ -60,6 +64,24 @@ pit是居于Java开发的一套开源的企业级系统开发平台,其核心设
 18. 知识库管理：支持知识库录入、检索、关键词点亮。
 19. 流程管理：支持流程自定义、流程审批、流程跟踪。
 
+> 地址
+*  基础版
+https://gitee.com/abocode-source/pit-web/pit-web
+* 流程版
+https://gitee.com/abocode-source/pit-web/pit-web-flow
+
+>   请运行后体验
+
+#### 2.app端介绍
+
+1.  用户管理：用户是系统操作者，该功能主要完成系统用户配置。
+2.  知识库管理：支持知识库录入、检索、关键词点亮。
+3.  通知公告：系统通知公告信息发布维护。
+
+> 地址
+
+请联系管理员
+
 ### 在线体验
 
 * 官网地址：https://jluj.com
@@ -73,18 +95,6 @@ pit是居于Java开发的一套开源的企业级系统开发平台,其核心设
 |  2群(140586555) | 
 | :------: | 
 | <img src="https://gitee.com/abocode-source/pit/blob/master/doc/images/qq01.jpg" width="200px">|
-
-### web端
-
-*  基础版
-   
- https://gitee.com/abocode-source/pit-web/pit-web
-
-* 流程版 
-
- https://gitee.com/abocode-source/pit-web/pit-web-flow
-  
->   请运行后体验
 
 ### 结语
 
