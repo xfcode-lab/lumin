@@ -65,10 +65,13 @@ pit是居于Java开发的一套开源的企业级系统开发平台,其核心设
 19. 流程管理：支持流程自定义、流程审批、流程跟踪。
 
 > 地址 请运行后体验
-* 基础版
-https://gitee.com/abocode-source/pit-web/pit-web
-* 流程版
-https://gitee.com/abocode-source/pit-web/pit-web-flow
+
+https://gitee.com/abocode-source/pit-web/
+
+```
+* 基础版 pit-web
+* 流程版 pit-web-flow
+```
 
 
 #### （二）、app端介绍
