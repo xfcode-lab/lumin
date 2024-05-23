@@ -6,24 +6,34 @@
 
 ### 平台简介
 pit是居于Java开发的一套开源的企业级系统开发平台,其核心设计目标是让系统开发标准化、知识产权自主可控。具备学习简单、易扩展、易维护的特点。帮企业快速构建高质量的业务系统。
-
-* 移动端采用Vue、Uniapp、Uview。
-* PC端采用Vue、Element UI。
+#### 1.服务端介绍
 * 后端采用Spring Boot、Mybatis、Spring Security、Redis & Jwt。
 * 使用Flowable、Bpmn.io实现工作流。
+* 使用ES实现知识库。
 * 使用Websocket实现即时通讯。
-* 使用OSS、COS实现对象存储。
+* 使用OSS、COS、七牛实现对象存储。
 * 使用Handsontable实现类Excel拖拽赋值的Web数据录入。
-* 使用Vxe-table实现单行编辑，即时保存效果。
-* 使用ECharts,UCharts实现数据可视化图表。
-* 使用DataV展示可视化大屏数据。
-* 使用IReport实现企业级Web报表。
-* 使用kkFileView实现在线预览，支持doc,docx,Excel,pdf,txt,zip,rar,图片等。
 * 使用OAuth2实现三方应用授权。
 * 支持多种登录方式（扫码登录，验证码登录，密码登录）。
 * 支持微信、支付宝等三方支付。
 * 支持加载动态权限菜单，控制菜单权限，按钮权限，数据权限。
-* 高效率开发，使用代码生成器可以一键生成前后端代码。
+* 支持gpt，将gpt应用到项目中，方便用户编写总结报告、图片、视频等操作。
+
+#### 2.web端介绍
+* PC端采用Vue、Element UI。
+* 使用ECharts,UCharts实现数据可视化图表。
+* 使用DataV展示可视化大屏数据。
+* 使用kkFileView实现在线预览，支持doc,docx,Excel,pdf,txt,zip,rar,图片等。
+* 支持多种登录方式（扫码登录，验证码登录，密码登录）。
+* 支持微信、支付宝等三方支付。
+* 支持gpt，将gpt应用到项目中，方便用户编写总结报告、图片、视频等操作。
+
+#### 2.移动端端介绍
+* 移动端采用Vue、Uniapp、Uview。
+* 使用Vxe-table实现单行编辑，即时保存效果。
+* 使用kkFileView实现在线预览，支持doc,docx,Excel,pdf,txt,zip,rar,图片等。
+* 支持多种登录方式（扫码登录，验证码登录，密码登录）。
+* 支持微信、支付宝等三方支付。
 * 支持gpt，将gpt应用到项目中，方便用户编写总结报告、图片、视频等操作。
 
 
@@ -47,6 +57,8 @@ pit是居于Java开发的一套开源的企业级系统开发平台,其核心设
 16. 缓存监控：对系统的缓存信息查询，命令统计等。
 17. 在线构建器：拖动表单元素生成相应的HTML代码。
 18. 连接池监视：监视当前系统数据库连接池状态，可进行分析SQL找出系统性能瓶颈。
+18. 知识库管理：支持知识库录入、检索、关键词点亮。
+19. 流程管理：支持流程自定义、流程审批、流程跟踪。
 
 ### 在线体验
 
@@ -62,25 +74,17 @@ pit是居于Java开发的一套开源的企业级系统开发平台,其核心设
 | :------: | 
 | <img src="https://gitee.com/abocode-source/pit/blob/master/doc/images/qq01.jpg" width="200px">|
 
-### vue
-#### 基础版
-* 访问地址
-  
-https://gitee.com/abocode-source/pit-web/pit-web
+### web端
 
-* 截图
-  
-  运行后体验
-  
-#### 流程版
+*  基础版
+   
+ https://gitee.com/abocode-source/pit-web/pit-web
 
-* 访问地址
-https://gitee.com/abocode-source/pit-web/pit-web-flow
+* 流程版 
 
-* 截图
+ https://gitee.com/abocode-source/pit-web/pit-web-flow
   
-  运行后体验
-
+>   请运行后体验
 
 ### 结语
 
