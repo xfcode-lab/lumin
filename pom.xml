@@ -4,17 +4,17 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>cn.source</groupId>
-    <artifactId>source</artifactId>
+    <groupId>com.xfcode</groupId>
+    <artifactId>pit</artifactId>
     <version>4.0.0</version>
 
-    <name>source</name>
+    <name>pit</name>
     <url>https://jluj.com</url>
     <description>jluj</description>
 
     <properties>
-        <source.version>4.0.0</source.version>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <pit.version>4.0.0</pit.version>
+        <project.build.pitEncoding>UTF-8</project.build.pitEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <java.version>1.8</java.version>
         <maven-jar-plugin.version>3.1.1</maven-jar-plugin.version>
@@ -180,51 +180,51 @@
 
             <!-- 定时任务-->
             <dependency>
-                <groupId>cn.source</groupId>
-                <artifactId>source-quartz</artifactId>
-                <version>${source.version}</version>
+                <groupId>com.xfcode</groupId>
+                <artifactId>pit-quartz</artifactId>
+                <version>${pit.version}</version>
             </dependency>
 
             <!-- 代码生成-->
             <dependency>
-                <groupId>cn.source</groupId>
-                <artifactId>source-generator</artifactId>
-                <version>${source.version}</version>
+                <groupId>com.xfcode</groupId>
+                <artifactId>pit-generator</artifactId>
+                <version>${pit.version}</version>
             </dependency>
 
             <!-- 核心模块-->
             <dependency>
-                <groupId>cn.source</groupId>
-                <artifactId>source-framework</artifactId>
-                <version>${source.version}</version>
+                <groupId>com.xfcode</groupId>
+                <artifactId>pit-framework</artifactId>
+                <version>${pit.version}</version>
             </dependency>
 
             <!-- 系统模块-->
             <dependency>
-                <groupId>cn.source</groupId>
-                <artifactId>source-system</artifactId>
-                <version>${source.version}</version>
+                <groupId>com.xfcode</groupId>
+                <artifactId>pit-system</artifactId>
+                <version>${pit.version}</version>
             </dependency>
 
             <!-- 通用工具-->
             <dependency>
-                <groupId>cn.source</groupId>
-                <artifactId>source-common</artifactId>
-                <version>${source.version}</version>
+                <groupId>com.xfcode</groupId>
+                <artifactId>pit-common</artifactId>
+                <version>${pit.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
 
     <modules>
-        <module>source-admin</module>
-        <module>source-framework</module>
-        <module>source-system</module>
-        <module>source-quartz</module>
-        <module>source-generator</module>
-        <module>source-common</module>
-        <module>source-flowable</module>
-        <module>source-ai</module>
-        <module>source-kb</module>
+        <module>pit-admin</module>
+        <module>pit-framework</module>
+        <module>pit-system</module>
+        <module>pit-quartz</module>
+        <module>pit-generator</module>
+        <module>pit-common</module>
+        <module>pit-flowable</module>
+        <module>pit-ai</module>
+        <module>pit-kb</module>
     </modules>
     <packaging>pom</packaging>
 
@@ -242,7 +242,7 @@
                 <configuration>
                     <source>${java.version}</source>
                     <target>${java.version}</target>
-                    <encoding>${project.build.sourceEncoding}</encoding>
+                    <encoding>${project.build.pitEncoding}</encoding>
                 </configuration>
             </plugin>
         </plugins>
