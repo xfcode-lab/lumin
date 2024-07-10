@@ -7,7 +7,7 @@
     <groupId>com.xfcode</groupId>
     <artifactId>pit</artifactId>
     <version>4.0.0</version>
-
+    <packaging>pom</packaging>
     <name>pit</name>
     <url>https://jluj.com</url>
     <description>jluj</description>
@@ -36,6 +36,21 @@
         <jwt.version>0.9.1</jwt.version>
     </properties>
 
+
+    <modules>
+        <module>pit-admin</module>
+        <module>pit-framework</module>
+        <module>pit-quartz</module>
+        <module>pit-generator</module>
+        <module>pit-common</module>
+        <module>pit-flowable</module>
+        <module>pit-ai</module>
+        <module>pit-kb</module>
+        <module>pit-system</module>
+    </modules>
+
+    <dependencies>
+    </dependencies>
     <!-- 依赖声明 -->
     <dependencyManagement>
         <dependencies>
@@ -215,23 +230,6 @@
         </dependencies>
     </dependencyManagement>
 
-    <modules>
-        <module>pit-admin</module>
-        <module>pit-framework</module>
-        <module>pit-system</module>
-        <module>pit-quartz</module>
-        <module>pit-generator</module>
-        <module>pit-common</module>
-        <module>pit-flowable</module>
-        <module>pit-ai</module>
-        <module>pit-kb</module>
-    </modules>
-    <packaging>pom</packaging>
-
-
-    <dependencies>
-
-    </dependencies>
 
     <build>
         <plugins>

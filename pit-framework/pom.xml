@@ -52,13 +52,10 @@
             <groupId>com.github.oshi</groupId>
             <artifactId>oshi-core</artifactId>
         </dependency>
-
         <!-- 系统模块-->
         <dependency>
             <groupId>com.xfcode</groupId>
             <artifactId>pit-system</artifactId>
         </dependency>
-
     </dependencies>
-
 </project>
