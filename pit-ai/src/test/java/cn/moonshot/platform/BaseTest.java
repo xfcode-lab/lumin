@@ -12,4 +12,7 @@ public class BaseTest {
     public PlatformClient getPlatformClient() {
         return new MoonClient(apiKey).getPlatformClient();
     }
+    public MoonClient getMoonClient() {
+        return new MoonClient(apiKey);
+    }
 }

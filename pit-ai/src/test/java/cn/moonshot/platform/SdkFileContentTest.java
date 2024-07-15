@@ -14,19 +14,11 @@ public class SdkFileContentTest  extends BaseTest {
 
     @Test
     public  void testChat() throws InterruptedException {
-        MoonClient moonClient = new MoonClient(this.apiKey);
-        try {
-            ModelsList models = moonClient.getModels();
-            for (Model model : models.getData()) {
-                System.out.println(model.getId());
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+
         //pdf
 //        String content = MoonshotAiUtils.getFileContent("cq7va460atpahkf4b24g");
         //图片
-        String content = moonClient.getPlatformClient().getFileContent("cq7vlrqtnn0t8799jds0");
+        String content = getPlatformClient().getFileContent("cq7vlrqtnn0t8799jds0");
         ChatCompletionMessage contentMessage = new Gson().fromJson(content, ChatCompletionMessage.class);
 
 
@@ -46,7 +38,7 @@ public class SdkFileContentTest  extends BaseTest {
             );
 
 //            chatCompletionRequest.setRefs(Arrays.asList("cq7ugqm0atpahkf4agjg"));
-            moonClient.chatCompletionStream(chatCompletionRequest).subscribe(
+            getMoonClient().chatCompletionStream(chatCompletionRequest).subscribe(
                     streamResponse -> {
                         if (streamResponse.getChoices().isEmpty()) {
                             return;

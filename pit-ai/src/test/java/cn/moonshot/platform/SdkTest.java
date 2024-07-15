@@ -8,8 +8,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SdkTest {
-    private static String apiKey="sk-Fpq5e6ZIINAEIyisBDWdOhxIDWBa8xjM1vRxl1EaizmOMrqA";
+public class SdkTest extends BaseTest {
     @Test
   public  void testChat() {
        /* String apiKey = System.getenv("MOONSHOT_API_KEY");

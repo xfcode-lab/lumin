@@ -3,9 +3,13 @@ package cn.moonshot.platform;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.io.FileUtil;
 import cn.moonshot.platform.util.Message;
+import cn.moonshot.platform.util.MoonClient;
 import cn.moonshot.platform.util.RoleEnum;
+import cn.moonshot.platform.util.bean.Model;
+import cn.moonshot.platform.util.bean.ModelsList;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
 import java.util.List;
 
 
@@ -14,6 +18,18 @@ public class ApiTest extends BaseTest {
     @Test
     void getModelList() {
         System.out.println(getPlatformClient().getModelList());
+    }
+    @Test
+    void getModels() {
+        MoonClient moonClient = getMoonClient();
+        try {
+            ModelsList models = moonClient.getModels();
+            for (Model model : models.getData()) {
+                System.out.println(model.getId());
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @Test
