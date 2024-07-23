@@ -1,4 +1,4 @@
-package com.xfcode.ai;
+package com.xfcode.ai.sdk;
 
 public enum GptType {
      KIMI

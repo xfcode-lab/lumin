@@ -39,6 +39,7 @@
 
     <modules>
         <module>pit-admin</module>
+        <module>pit-system</module>
         <module>pit-framework</module>
         <module>pit-quartz</module>
         <module>pit-generator</module>
