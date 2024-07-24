@@ -1,6 +1,5 @@
 package cn.moonshot.platform.file;
 import cn.moonshot.platform.BaseTest;
-import cn.moonshot.platform.util.PlatformClient;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.repository.init.ResourceReader;
 
@@ -23,6 +22,23 @@ public class FileTest extends BaseTest {
         String resourceName = "file/b.pdf";
         System.out.println(getPlatformClient().uploadFile(getFile(resourceName)));
     }
+
+    @Test
+    void upTestFile() {
+        // 假设我们要读取的文件名为"example.txt"
+        String resourceName = "file/tcase01.png";
+        //cqgath1hmfr8f0at7cq0
+        System.out.println(getPlatformClient().uploadFile(getFile(resourceName)));
+    }
+
+    @Test
+    void upCompanyLicenseFile() {
+        // 假设我们要读取的文件名为"example.txt"
+        String resourceName = "file/company-license.jpg";
+        //cqgc4t2lve9p3sbel47g
+        System.out.println(getPlatformClient().uploadFile(getFile(resourceName)));
+    }
+
 
     public File getFile(String resourceName) {
         // 获取当前类的ClassLoader

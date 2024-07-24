@@ -1,21 +1,20 @@
 package cn.moonshot.platform;
 
+import cn.hutool.core.collection.CollUtil;
 import cn.moonshot.platform.util.MoonClient;
 import cn.moonshot.platform.util.bean.*;
+import com.xfcode.ai.sdk.ChatModelClient;
+import io.reactivex.Flowable;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 
+@Slf4j
 public class SdkTest extends BaseTest {
     @Test
-  public  void testChat() {
-       /* String apiKey = System.getenv("MOONSHOT_API_KEY");
-        if (apiKey == null) {
-            System.out.println("Please set MOONSHOT_API_KEY env");
-            return;
-        }*/
+  public  void testModels() {
         MoonClient moonClient = new MoonClient(apiKey);
         try {
             ModelsList models = moonClient.getModels();
@@ -25,20 +24,23 @@ public class SdkTest extends BaseTest {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        List<ChatCompletionMessage> messages=new ArrayList<>();
-        messages.add(new ChatCompletionMessage(ChatMessageRole.SYSTEM.value(),
-                "你是 Kimi，由 Moonshot AI 提供的人工智能助手，你更擅长中文和英文的对话。你会为用户提供安全，有帮助，准确的回答。同时，你会拒绝一些涉及恐怖主义，种族歧视，黄色暴力等问题的回答。Moonshot AI 为专有名词，不可翻译成其他语言。"));
-        messages.add(new ChatCompletionMessage(ChatMessageRole.USER.value(),
-                "你好，我叫李雷，1+1等于多少？"));
+    }
 
+    @Test
+    void chat(){
+        List<ChatCompletionMessage> messages = CollUtil.newArrayList(
+                new ChatCompletionMessage(ChatMessageRole.SYSTEM.value(), "你是kimi AI"),
+                new ChatCompletionMessage(ChatMessageRole.USER.value(), "hello")
+        );
+       String  reply = new ChatModelClient(apiKey).call(messages);
+       log.info(reply);
+    }
+
+    @Test
+    void chatSteam(){
+        Flowable<ChatCompletionStreamResponse> reply = new ChatModelClient(apiKey).stream("详细介绍一下你自己");
         try {
-            moonClient.chatCompletionStream(new ChatCompletionRequest(
-                    "moonshot-v1-8k",
-                    messages,
-                    50,
-                    0.3f,
-                    1
-            )).subscribe(
+            reply.subscribe(
                     streamResponse -> {
                         if (streamResponse.getChoices().isEmpty()) {
                             return;
@@ -46,21 +48,21 @@ public class SdkTest extends BaseTest {
                         for (ChatCompletionStreamChoice choice : streamResponse.getChoices()) {
                             String finishReason = choice.getFinishReason();
                             if (finishReason != null) {
-                                System.out.println("finish reason: " + finishReason);
+                                log.info("finish reason: " + finishReason);
                                 continue;
                             }
-                            System.out.println(choice.getDelta().getContent());
+                            log.info("delta: " + choice.getDelta().getContent());
                         }
                     },
                     error -> {
                         error.printStackTrace();
                     },
                     () -> {
-                        System.out.println("complete");
+                        log.info("complete");
                     }
             );
         } catch (Exception e) {
-            e.printStackTrace();
+            throw new IllegalStateException("调用失败",e);
         }
     }
 }

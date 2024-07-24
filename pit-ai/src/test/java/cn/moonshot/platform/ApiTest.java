@@ -4,7 +4,7 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.io.FileUtil;
 import cn.moonshot.platform.util.Message;
 import cn.moonshot.platform.util.MoonClient;
-import cn.moonshot.platform.util.RoleEnum;
+import cn.moonshot.platform.util.bean.ChatMessageRole;
 import cn.moonshot.platform.util.bean.Model;
 import cn.moonshot.platform.util.bean.ModelsList;
 import org.junit.jupiter.api.Test;
@@ -66,19 +66,9 @@ public class ApiTest extends BaseTest {
     @Test
     void estimateTokenCount() {
         List<Message> messages = CollUtil.newArrayList(
-                new Message(RoleEnum.system.name(), "你是kimi AI"),
-                new Message(RoleEnum.user.name(), "hello")
+                new Message(ChatMessageRole.SYSTEM.value(), "你是kimi AI"),
+                new Message(ChatMessageRole.USER.value(), "hello")
         );
         System.out.println(getPlatformClient().estimateTokenCount("moonshot-v1-8k", messages));
     }
-
-    @Test
-    void chat(){
-        List<Message> messages = CollUtil.newArrayList(
-                new Message(RoleEnum.system.name(), "你是kimi AI"),
-                new Message(RoleEnum.user.name(), "hello")
-        );
-        getPlatformClient().chat("moonshot-v1-8k",messages);
-    }
-
 }

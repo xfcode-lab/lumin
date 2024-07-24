@@ -5,8 +5,11 @@ import cn.moonshot.platform.util.bean.*;
 import io.reactivex.Flowable;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
+import org.jetbrains.annotations.NotNull;
+
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 @Slf4j
@@ -29,36 +32,27 @@ public class ChatModelClient {
         this.gptType = gptType;
         this.moonClient = new MoonClient(appKey);
     }
-
-    public String call( String input) {
-        List<ChatCompletionMessage> messages=new ArrayList<>();
-        messages.add(new ChatCompletionMessage(ChatMessageRole.USER.value(), input));
-        ChatCompletionRequest chatCompletionRequest     = new ChatCompletionRequest(
-                "moonshot-v1-8k",
-                messages,
-                200,
-                0.3f,
-                1
-        );
-        try {
-            return getMoonClient().chatCompletion(chatCompletionRequest).getChoices().get(0).getMessage().getContent();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+    public String call(ChatCompletionMessage... inputs) {
+        List<ChatCompletionMessage> messages= Arrays.asList(inputs);
+        return  moonClient.chatStreamCompletion(getChatCompletionRequest(messages, 2000));
     }
 
-    public String call(String template, String input) {
+    public String call( List<ChatCompletionMessage> messages) {
+        return  moonClient.chatStreamCompletion(getChatCompletionRequest(messages, 2000));
+    }
 
+    public String call( String input) {
+        ChatCompletionMessage message = new ChatCompletionMessage(ChatMessageRole.USER.value(), input);
+        return this.call(message);
+    }
+
+
+
+    public String call(String template, String input) {
         List<ChatCompletionMessage> messages=new ArrayList<>();
         messages.add(new ChatCompletionMessage(ChatMessageRole.SYSTEM.value(),template));
         messages.add(new ChatCompletionMessage(ChatMessageRole.USER.value(), input));
-        ChatCompletionRequest chatCompletionRequest     = new ChatCompletionRequest(
-                "moonshot-v1-8k",
-                messages,
-                200,
-                0.3f,
-                1
-        );
+        ChatCompletionRequest chatCompletionRequest = getChatCompletionRequest(messages, 2000);
         try {
           return getMoonClient().chatCompletion(chatCompletionRequest).getChoices().get(0).getMessage().getContent();
         } catch (IOException e) {
@@ -68,8 +62,9 @@ public class ChatModelClient {
 
 
     public Flowable<ChatCompletionStreamResponse> stream(String message) {
-        List<ChatCompletionMessage> messages = createMessages(message);
-        ChatCompletionRequest chatCompletionRequest = createChatCompletionRequest(messages);
+        List<ChatCompletionMessage> messages = new ArrayList<>();
+        messages.add(new ChatCompletionMessage(ChatMessageRole.USER.value(), message));
+        ChatCompletionRequest chatCompletionRequest =getChatCompletionRequest(messages, 2000);
         try {
             return  getMoonClient().chatCompletionStream(chatCompletionRequest);
         } catch (IOException e) {
@@ -77,21 +72,20 @@ public class ChatModelClient {
         }
     }
 
-
-
-    private List<ChatCompletionMessage> createMessages(String message) {
-        // Encapsulating the message creation logic for better maintainability
-        List<ChatCompletionMessage> messages = new ArrayList<>();
-        messages.add(new ChatCompletionMessage(ChatMessageRole.USER.value(), message));
-        return messages;
+    public Flowable<ChatCompletionStreamResponse> stream(List<ChatCompletionMessage> messages) {
+        try {
+            return  moonClient.chatCompletionStream(getChatCompletionRequest(messages, 2000));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
-    private ChatCompletionRequest createChatCompletionRequest(List<ChatCompletionMessage> messages) {
-        // Encapsulating the request creation logic for better maintainability and readability
+
+    private static @NotNull ChatCompletionRequest getChatCompletionRequest(List<ChatCompletionMessage> messages, int maxTokens) {
         return new ChatCompletionRequest(
                 "moonshot-v1-8k",
                 messages,
-                200,
+                maxTokens,
                 0.3f,
                 1
         );

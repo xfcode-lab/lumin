@@ -1,37 +1,24 @@
 package cn.moonshot.platform.util;
 
-import cn.hutool.core.collection.CollUtil;
-import cn.hutool.core.util.StrUtil;
 import cn.hutool.http.ContentType;
 import cn.hutool.http.Header;
 import cn.hutool.http.HttpRequest;
 import cn.hutool.http.Method;
 import cn.hutool.json.JSONObject;
-import cn.hutool.json.JSONUtil;
+import lombok.AllArgsConstructor;
 import lombok.NonNull;
-import lombok.SneakyThrows;
-import okhttp3.*;
 
-import java.io.BufferedReader;
 import java.io.File;
 import java.util.List;
-import java.util.Optional;
 
+@AllArgsConstructor
 public class PlatformClient {
 
     private String apiKey;
     private String filesUrl;
     private String modelsUrl;
     private String estimateTokenCountUrl;
-    private String chatCompletionUrl;
 
-    public PlatformClient(String apiKey, String filesUrl, String modelsUrl, String estimateTokenCountUrl, String chatCompletionUrl) {
-        this.apiKey = apiKey;
-        this.filesUrl = filesUrl;
-        this.modelsUrl = modelsUrl;
-        this.estimateTokenCountUrl = estimateTokenCountUrl;
-        this.chatCompletionUrl = chatCompletionUrl;
-    }
 
     public  String getModelList() {
         return getCommonRequest(modelsUrl)
@@ -44,6 +31,14 @@ public class PlatformClient {
                 .method(Method.POST)
                 .header("purpose", "file-extract")
                 .form("file", file)
+                .execute()
+                .body();
+    }
+    public  String uploadFile( byte[] fileBytes, String fileName) {
+        return getCommonRequest(filesUrl)
+                .method(Method.POST)
+                .header("purpose", "file-extract")
+                .form("file", fileBytes,fileName)
                 .execute()
                 .body();
     }
@@ -84,47 +79,6 @@ public class PlatformClient {
                 .body(requestBody)
                 .execute()
                 .body();
-    }
-
-    @SneakyThrows
-    public  void chat(@NonNull String model, @NonNull List<Message> messages) {
-        String requestBody = new JSONObject()
-                .putOpt("model", model)
-                .putOpt("messages", messages)
-                .putOpt("stream", true)
-                .toString();
-        Request okhttpRequest = new Request.Builder()
-                .url(chatCompletionUrl)
-                .post(RequestBody.create(requestBody, MediaType.get(ContentType.JSON.getValue())))
-                .addHeader("Authorization", "Bearer " + apiKey)
-                .build();
-        Call call = new OkHttpClient().newCall(okhttpRequest);
-        Response okhttpResponse = call.execute();
-        BufferedReader reader = new BufferedReader(okhttpResponse.body().charStream());
-        String line;
-        while ((line = reader.readLine()) != null) {
-            if (StrUtil.isBlank(line)) {
-                continue;
-            }
-            if (JSONUtil.isTypeJSON(line)) {
-                Optional.of(JSONUtil.parseObj(line))
-                        .map(x -> x.getJSONObject("error"))
-                        .map(x -> x.getStr("message"))
-                        .ifPresent(x -> System.out.println("error: " + x));
-                return;
-            }
-            line = StrUtil.replace(line, "data: ", StrUtil.EMPTY);
-            if (StrUtil.equals("[DONE]", line) || !JSONUtil.isTypeJSON(line)) {
-                return;
-            }
-            Optional.of(JSONUtil.parseObj(line))
-                    .map(x -> x.getJSONArray("choices"))
-                    .filter(CollUtil::isNotEmpty)
-                    .map(x -> (JSONObject) x.get(0))
-                    .map(x -> x.getJSONObject("delta"))
-                    .map(x -> x.getStr("content"))
-                    .ifPresent(x -> System.out.println("rowData: " + x));
-        }
     }
 
     private  HttpRequest getCommonRequest(@NonNull String url) {

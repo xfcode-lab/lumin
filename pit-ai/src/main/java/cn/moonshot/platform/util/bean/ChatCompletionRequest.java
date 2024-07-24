@@ -1,9 +1,11 @@
 package cn.moonshot.platform.util.bean;
 
 import com.google.gson.annotations.SerializedName;
+import lombok.Data;
 
 import java.util.List;
 
+@Data
 public class ChatCompletionRequest {
     public String model;
     public List<ChatCompletionMessage> messages;
@@ -27,9 +29,6 @@ public class ChatCompletionRequest {
 
     public String user;
 
-    public List<ChatCompletionMessage> getMessages() {
-        return messages;
-    }
 
     public ChatCompletionRequest(String model, List<ChatCompletionMessage> messages, int maxTokens, float temperature, int n) {
         this.model = model;
