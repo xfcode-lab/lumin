@@ -2,6 +2,8 @@ package com.xfcode.quartz.service.impl;
 
 import java.util.List;
 import javax.annotation.PostConstruct;
+
+import lombok.extern.slf4j.Slf4j;
 import org.quartz.JobDataMap;
 import org.quartz.JobKey;
 import org.quartz.Scheduler;
@@ -23,6 +25,7 @@ import com.xfcode.quartz.util.ScheduleUtils;
  * @author ruoyi
  */
 @Service
+@Slf4j
 public class SysJobServiceImpl implements ISysJobService
 {
     @Autowired
@@ -41,7 +44,11 @@ public class SysJobServiceImpl implements ISysJobService
         List<SysJob> jobList = jobMapper.selectJobAll();
         for (SysJob job : jobList)
         {
-            ScheduleUtils.createScheduleJob(scheduler, job);
+            try {
+                ScheduleUtils.createScheduleJob(scheduler, job);
+            }catch (Exception ex){
+                log.error("定时任务调度失败:{}",job.getJobName(),ex);
+            }
         }
     }
 
