@@ -39,6 +39,36 @@ public class FileTest extends BaseTest {
         System.out.println(getPlatformClient().uploadFile(getFile(resourceName)));
     }
 
+    @Test
+    void upVehicleHeLicenseFile() {
+        // 假设我们要读取的文件名为"example.txt"
+        String resourceName = "file/vehicle-he-license.png";
+        //cqhhtjqlnl95ajogr7fg
+        System.out.println(getPlatformClient().uploadFile(getFile(resourceName)));
+    }
+
+    @Test
+    void upTicketDeliverFile() {
+        // 假设我们要读取的文件名为"example.txt"
+        String resourceName = "file/ticket-deliver.jpg";
+        //cqhidhec2kuh1601ftb0
+        System.out.println(getPlatformClient().uploadFile(getFile(resourceName)));
+    }
+    @Test
+    void upTicketDeliverOneFile() {
+        // 假设我们要读取的文件名为"example.txt"
+        String resourceName = "file/ticket-deliver-one.jpg";
+        //cqhih4ilnl95ajogrm10
+        System.out.println(getPlatformClient().uploadFile(getFile(resourceName)));
+    }
+
+    @Test
+    void upTicketDeliverTwoFile() {
+        // 假设我们要读取的文件名为"example.txt"
+        String resourceName = "file/ticket-deliver-two.jpg";
+        //cqjng3ilnl95ajojmjhg
+        System.out.println(getPlatformClient().uploadFile(getFile(resourceName)));
+    }
 
     public File getFile(String resourceName) {
         // 获取当前类的ClassLoader

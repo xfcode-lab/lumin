@@ -44,5 +44,59 @@ public class SdkFileContentTest  extends BaseTest {
         log.info(rest);
     }
 
+   @Test
+    public  void testVehicleHyLicense()  {
+        //图片
+        String content = getPlatformClient().getFileContent("cqhhtjqlnl95ajogr7fg");
+        List<ChatCompletionMessage> messages=new ArrayList<>();
+        messages.add(new ChatCompletionMessage(ChatMessageRole.SYSTEM.value(),
+                content));
+       messages.add(new ChatCompletionMessage(ChatMessageRole.USER.value(),
+               "请读取该液压挖机机的铭牌，转换为JSON"));
+        String rest = new ChatModelClient(apiKey).call(messages);
+        log.info(rest);
+    }
+    @Test
+    public  void testTicketDeliver()  {
+        //图片
+        String content = getPlatformClient().getFileContent("cqhidhec2kuh1601ftb0");
+        List<ChatCompletionMessage> messages=new ArrayList<>();
+        messages.add(new ChatCompletionMessage(ChatMessageRole.SYSTEM.value(),
+                content));
+       messages.add(new ChatCompletionMessage(ChatMessageRole.USER.value(),
+               "请读取该送货单，转换为JSON"));
+        String rest = new ChatModelClient(apiKey).call(messages);
+        log.info(rest);
+    }
+    @Test
+    public  void testTicketDeliverOne()  {
+        //图片
+        String content = getPlatformClient().getFileContent("cqhih4ilnl95ajogrm10");
+        List<ChatCompletionMessage> messages=new ArrayList<>();
+        messages.add(new ChatCompletionMessage(ChatMessageRole.SYSTEM.value(),
+                content));
+        messages.add(new ChatCompletionMessage(ChatMessageRole.USER.value(),
+                "请读取该送货单，转换为JSON"));
+        String rest = new ChatModelClient(apiKey).call(messages);
+        log.info(rest);
+    }
 
+    @Test
+    public  void testTicketDeliverOne2() {
+        StringBuffer  input=new StringBuffer("输出json格式的送货单样列，内容包含：" +
+                "单位名称-company_name 分局名称-branch_name 编号-document_number  实施日期-product_date 票据编号-no" +
+                "工程名称-project_name 生产日期-product_time  施工单位-project_customer 实施日期-trans_time    " +
+                "工程地址-project_addr  电话-project_phone 任务单号-task_order_number 卸料时间-unloading_time " +
+                "施工部位-project_position  运距-trans_distance 强度等级-strength_grade 落度-distance_slump  配合比编号-mix_ratio_no" +
+                "楼号-build_no    浇筑方式-mix_way 搅拌操作员-operator "+
+                "运输车-tans_license    车次-car_index 本次方量-current_unit 累计方量-total_unit"+
+                "驾驶员-tran_driver 发货员-sender 收货人-receiver   收货人电话-receiver_phone"+
+                 "供货单位-supply_unit  " );
+//        String content = getPlatformClient().getFileContent("cqhih4ilnl95ajogrm10");
+        String content = getPlatformClient().getFileContent("cqjng3ilnl95ajojmjhg");
+        ChatCompletionMessage message = new ChatCompletionMessage(ChatMessageRole.SYSTEM.value(), input.toString());
+        ChatCompletionMessage um = new ChatCompletionMessage(ChatMessageRole.USER.value(), content);
+        String rest = new ChatModelClient(apiKey).call(message, um);
+        System.out.println(rest);
+    }
 }
