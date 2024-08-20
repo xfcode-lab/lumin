@@ -115,7 +115,7 @@ public class MoonClient {
                 .toString();
         Request okhttpRequest = new Request.Builder()
                 .url(getChatCompletionUrl())
-                .post(RequestBody.create(requestBody, MediaType.get(ContentType.JSON.getValue())))
+                .post(RequestBody.create(MediaType.get(ContentType.JSON.getValue()), requestBody))
                 .addHeader("Authorization", "Bearer " + apiKey)
                 .build();
         Call call = new OkHttpClient().newCall(okhttpRequest);
