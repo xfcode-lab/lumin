@@ -95,6 +95,12 @@
             <artifactId>pit-kb</artifactId>
             <version>${source.version}</version>
         </dependency>
+        <!-- 知识库-->
+        <dependency>
+            <groupId>com.xfcode</groupId>
+            <artifactId>pit-ai</artifactId>
+            <version>${source.version}</version>
+        </dependency>
     </dependencies>
 
     <build>

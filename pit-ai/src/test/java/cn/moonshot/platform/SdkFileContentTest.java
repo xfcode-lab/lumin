@@ -71,7 +71,8 @@ public class SdkFileContentTest  extends BaseTest {
     @Test
     public  void testTicketDeliverOne()  {
         //图片
-        String content = getPlatformClient().getFileContent("cqhih4ilnl95ajogrm10");
+//        String content = getPlatformClient().getFileContent("cqhih4ilnl95ajogrm10");
+        String content = getPlatformClient().getFileContent("cumkap4qdqei91ipr8n0");
         List<ChatCompletionMessage> messages=new ArrayList<>();
         messages.add(new ChatCompletionMessage(ChatMessageRole.SYSTEM.value(),
                 content));
@@ -83,7 +84,7 @@ public class SdkFileContentTest  extends BaseTest {
 
     @Test
     public  void testTicketDeliverOne2() {
-        StringBuffer  input=new StringBuffer("输出json格式的送货单样列，内容包含：" +
+        StringBuffer  input=new StringBuffer("识别混泥土送货单，优先识别时间、车次，本次放量、累计放量，输出json格式的送货单样列，内容包含：" +
                 "单位名称-company_name 分局名称-branch_name 编号-document_number  实施日期-product_date 票据编号-no" +
                 "工程名称-project_name 生产日期-product_time  施工单位-project_customer 实施日期-trans_time    " +
                 "工程地址-project_addr  电话-project_phone 任务单号-task_order_number 卸料时间-unloading_time " +
@@ -93,10 +94,13 @@ public class SdkFileContentTest  extends BaseTest {
                 "驾驶员-tran_driver 发货员-sender 收货人-receiver   收货人电话-receiver_phone"+
                  "供货单位-supply_unit  " );
 //        String content = getPlatformClient().getFileContent("cqhih4ilnl95ajogrm10");
-        String content = getPlatformClient().getFileContent("cqjng3ilnl95ajojmjhg");
+        String content = getPlatformClient().getFileContent("cumkap4qdqei91ipr8n0");
+//        String content = getPlatformClient().getFileContent("cqjng3ilnl95ajojmjhg");
         ChatCompletionMessage message = new ChatCompletionMessage(ChatMessageRole.SYSTEM.value(), input.toString());
         ChatCompletionMessage um = new ChatCompletionMessage(ChatMessageRole.USER.value(), content);
         String rest = new ChatModelClient(apiKey).call(message, um);
         System.out.println(rest);
     }
+
+
 }

@@ -1,5 +1,5 @@
 package com.xfcode.ai.sdk;
 
 public enum GptType {
-     KIMI
+     KIMI,DEEP_SEEK
 }
