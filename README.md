@@ -1,7 +1,6 @@
 <p align="center">
 	<img alt="logo" src="https://gitee.com/abocode-source/pit/raw/master/doc/images/logo.png">
 </p>
-<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">pit v3.0.0</h1>
 <h4 align="center">pit-开源的标准化企业级系统开发平台</h4>
 
 ### 平台简介
