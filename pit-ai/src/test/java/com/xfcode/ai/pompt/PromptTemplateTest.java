@@ -1,6 +1,6 @@
 package com.xfcode.ai.pompt;
 
-import cn.moonshot.platform.BaseTest;
+import com.xfcode.moonshot.BaseTest;
 import com.xfcode.ai.sdk.ChatModelClient;
 import org.junit.Test;
 

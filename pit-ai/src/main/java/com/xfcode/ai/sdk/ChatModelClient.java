@@ -1,7 +1,10 @@
 package com.xfcode.ai.sdk;
 
-import cn.moonshot.platform.util.MoonClient;
-import cn.moonshot.platform.util.bean.*;
+import com.xfcode.ai.platform.MoonClient;
+import com.xfcode.ai.platform.bean.ChatCompletionMessage;
+import com.xfcode.ai.platform.bean.ChatCompletionRequest;
+import com.xfcode.ai.platform.bean.ChatCompletionStreamResponse;
+import com.xfcode.ai.platform.bean.ChatMessageRole;
 import io.reactivex.Flowable;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;

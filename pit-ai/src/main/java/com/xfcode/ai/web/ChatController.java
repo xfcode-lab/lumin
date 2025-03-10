@@ -1,7 +1,7 @@
 package com.xfcode.ai.web;
 
 
-import cn.moonshot.platform.util.bean.ChatCompletionStreamResponse;
+import com.xfcode.ai.platform.bean.ChatCompletionStreamResponse;
 import com.xfcode.ai.sdk.ChatModelClient;
 import io.reactivex.Flowable;
 import org.springframework.beans.factory.annotation.Autowired;

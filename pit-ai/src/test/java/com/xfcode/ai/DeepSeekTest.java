@@ -1,19 +1,17 @@
 package com.xfcode.ai;
 
-import cn.moonshot.platform.util.bean.ChatCompletionStreamChoice;
-import cn.moonshot.platform.util.bean.ChatCompletionStreamResponse;
-import cn.moonshot.platform.util.ext.FileReader;
-import cn.moonshot.platform.util.ext.ImgChat;
-import cn.moonshot.platform.util.ext.ImgUrl;
-import com.deepseek.platform.DeepSeekClient;
+import com.xfcode.ai.platform.bean.ChatCompletionStreamChoice;
+import com.xfcode.ai.platform.bean.ChatCompletionStreamResponse;
+import com.xfcode.ai.platform.ext.FileReader;
+import com.xfcode.ai.platform.ext.ImgChat;
+import com.xfcode.ai.platform.ext.ImgUrl;
+import com.xfcode.ai.platform.DeepSeekClient;
 import com.google.gson.Gson;
-import com.xfcode.ai.sdk.ChatModelClient;
 import io.reactivex.Flowable;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Before;
 import org.junit.Test;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 

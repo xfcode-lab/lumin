@@ -1,5 +1,7 @@
 package com.xfcode.bd;
 
+import com.xfcode.ext.bd.BdClient;
+import com.xfcode.ext.bd.BdHttpCaller;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 
