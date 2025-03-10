@@ -50,7 +50,7 @@ pit是居于Java开发的一套开源的企业级系统开发平台,其核心设
 17. 在线构建器：拖动表单元素生成相应的HTML代码。
 18. 连接池监视：监视当前系统数据库连接池状态，可进行分析SQL找出系统性能瓶颈。
 
-# 前端地址
+## 前端地址
 
 * 移动版
 
@@ -60,42 +60,42 @@ https://gitee.com/xfcode-source/pit-uniapp
 
 https://gitee.com/xfcode-source/pit-web
 
-# 应用方案
+## 应用方案
 
-## 企业管理系统（ERP）
+### 企业管理系统（ERP）
 
 * 演示系统：erp.xfcode.com
 * 账号密码：请联系管理员
 
-## 生产管理系统（MES）
+### 生产管理系统（MES）
 
 * 演示系统：mes.xfcode.com
 * 账号密码：请联系管理员
 
-## 仓库管理系统（WMS）
+### 仓库管理系统（WMS）
 
 * 演示系统：wms.xfcode.com
 * 账号密码：请联系管理员
 
 
-## 运输管理系统（TMS）
+### 运输管理系统（TMS）
 * 演示系统：erp.xfcode.com
 * 账号密码：请联系管理员
 
-## 客户管理系统（CRM）
+### 客户管理系统（CRM）
 * 演示系统：crm.xfcode.com
 * 账号密码：请联系管理员
 
-## 物联网平台（IOT）
+### 物联网平台（IOT）
 * 演示系统：iot.xfcode.com
 * 账号密码：请联系管理员
 
 
-### QQ交流群
+## QQ交流群
 |  2群(140586555) | 
 | :------: | 
 | <img src="https://gitee.com/abocode-source/pit/raw/master/doc/images/qq01.jpg" width="200px">|
 
-### 结语
+## 结语
 
 欢迎一起探讨，如果您觉得还可以，您可以给我点一个star
