@@ -60,6 +60,37 @@ https://gitee.com/xfcode-source/pit-uniapp
 
 https://gitee.com/xfcode-source/pit-web
 
+# 应用方案
+
+## 企业管理系统（ERP）
+
+* 演示系统：erp.xfcode.com
+* 账号密码：请联系管理员
+
+## 生产管理系统（MES）
+
+* 演示系统：mes.xfcode.com
+* 账号密码：请联系管理员
+
+## 仓库管理系统（WMS）
+
+* 演示系统：wms.xfcode.com
+* 账号密码：请联系管理员
+
+
+## 运输管理系统（TMS）
+* 演示系统：erp.xfcode.com
+* 账号密码：请联系管理员
+
+## 客户管理系统（CRM）
+* 演示系统：crm.xfcode.com
+* 账号密码：请联系管理员
+
+## 物联网平台（IOT）
+* 演示系统：iot.xfcode.com
+* 账号密码：请联系管理员
+
+
 ### QQ交流群
 |  2群(140586555) | 
 | :------: | 
