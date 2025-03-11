@@ -1,8 +1,9 @@
 package com.xfcode.ai.platform.bean;
 
 
-import java.util.List;
+import lombok.Data;
 
+import java.util.List;
 public class ChatCompletionFileRequest extends ChatCompletionRequest{
   private   List<String> refs;
   private  boolean use_search;

@@ -1,19 +1,10 @@
 package com.xfcode.ai.platform.bean;
 
+import lombok.Data;
+
+@Data
 public class Usage {
     private int promptTokens;
     private int completionTokens;
     private int totalTokens;
-
-    public int getPromptTokens() {
-        return promptTokens;
-    }
-
-    public int getCompletionTokens() {
-        return completionTokens;
-    }
-
-    public int getTotalTokens() {
-        return totalTokens;
-    }
 }
