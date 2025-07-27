@@ -72,7 +72,7 @@ public class SdkFileContentTest  extends BaseTest {
     public  void testTicketDeliverOne()  {
         //图片
 //        String content = getPlatformClient().getFileContent("cqhih4ilnl95ajogrm10");
-        String content = getPlatformClient().getFileContent("cumkap4qdqei91ipr8n0");
+        String content = getMoonClient().getPlatformClient().getFileContent("cumkap4qdqei91ipr8n0");
         List<ChatCompletionMessage> messages=new ArrayList<>();
         messages.add(new ChatCompletionMessage(ChatMessageRole.SYSTEM.value(),
                 content));

@@ -86,8 +86,8 @@ public class ChatModelClient {
 
     private static @NotNull ChatCompletionRequest getChatCompletionRequest(List<ChatCompletionMessage> messages, int maxTokens) {
         return new ChatCompletionRequest(
-                "moonshot-v1-128k-vision-preview",
-//                "moonshot-v1-128k",
+//                "moonshot-v1-128k-vision-preview",
+                "moonshot-v1-128k",
                 messages,
                 maxTokens,
                 0.3f,

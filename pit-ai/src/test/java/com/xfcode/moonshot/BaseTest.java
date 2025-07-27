@@ -15,7 +15,7 @@ public class BaseTest {
         return new MoonClient(apiKey).getPlatformClient();
     }
     public MoonClient getMoonClient() {
-        this.apiKey= FileReader.getFileContent("deep_seek_key.log");
+        this.apiKey= FileReader.getFileContent("kimi_key.log");
         return new MoonClient(apiKey);
     }
 }
