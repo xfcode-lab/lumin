@@ -47,7 +47,6 @@
         <module>pit-flowable</module>
         <module>pit-ai</module>
         <module>pit-kb</module>
-        <module>pit-system</module>
     </modules>
 
     <dependencies>
