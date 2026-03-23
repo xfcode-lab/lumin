@@ -38,15 +38,15 @@
 
 
     <modules>
-        <module>pit-admin</module>
-        <module>pit-system</module>
-        <module>pit-framework</module>
-        <module>pit-quartz</module>
-        <module>pit-generator</module>
-        <module>pit-common</module>
-        <module>pit-flowable</module>
-        <module>pit-ai</module>
-        <module>pit-kb</module>
+        <module>lumin-admin</module>
+        <module>lumin-system</module>
+        <module>lumin-framework</module>
+        <module>lumin-quartz</module>
+        <module>lumin-generator</module>
+        <module>lumin-common</module>
+        <module>lumin-flowable</module>
+        <module>lumin-ai</module>
+        <module>lumin-kb</module>
     </modules>
 
     <dependencies>
