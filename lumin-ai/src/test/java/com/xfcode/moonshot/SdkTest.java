@@ -10,7 +10,7 @@ import com.google.gson.Gson;
 import com.xfcode.ai.sdk.ChatModelClient;
 import io.reactivex.Flowable;
 import lombok.extern.slf4j.Slf4j;
-import org.junit.jupiter.api.Test;
+import org.junit.juluminer.api.Test;
 
 import java.io.IOException;
 import java.util.ArrayList;

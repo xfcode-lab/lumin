@@ -140,7 +140,7 @@ public class GenTableColumn extends BaseEntity
 
     public String getCapJavaField()
     {
-        return StringUtils.capitalize(javaField);
+        return StringUtils.caluminalize(javaField);
     }
 
     public void setIsPk(String isPk)

@@ -44,4 +44,4 @@ nbdist/
 !*/build/*.xml
 rebel.xml
 
-/pit-admin/src/main/resources/*.yml
+/lumin-admin/src/main/resources/*.yml

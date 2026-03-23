@@ -99,7 +99,7 @@ spring:
 
 
     ai:
-        pit:
+        lumin:
             api-key: xf
 ruoyi:
     # 名称
@@ -110,8 +110,8 @@ ruoyi:
     copyrightYear: 2023
     # 实例演示开关
     demoEnabled: true
-    # 文件路径 示例（ Windows配置C:/pit-vue/static/uploadPath，Linux配置 /home/pit-vue/uploadPath）
-    profile: C:/pit-vue/static/uploadPath
+    # 文件路径 示例（ Windows配置C:/lumin-vue/static/uploadPath，Linux配置 /home/lumin-vue/uploadPath）
+    profile: C:/lumin-vue/static/uploadPath
     # 获取ip地址开关
     addressEnabled: true
     # 验证码类型 math 数组计算 char 字符验证

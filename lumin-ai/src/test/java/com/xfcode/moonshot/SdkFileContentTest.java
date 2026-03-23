@@ -5,7 +5,7 @@ import com.xfcode.ai.platform.bean.ChatMessageRole;
 import com.google.gson.Gson;
 import com.xfcode.ai.sdk.ChatModelClient;
 import lombok.extern.slf4j.Slf4j;
-import org.junit.jupiter.api.Test;
+import org.junit.juluminer.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -41,7 +41,7 @@ public class ReflectUtils
         Object object = obj;
         for (String name : StringUtils.split(propertyName, "."))
         {
-            String getterMethodName = GETTER_PREFIX + StringUtils.capitalize(name);
+            String getterMethodName = GETTER_PREFIX + StringUtils.caluminalize(name);
             object = invokeMethod(object, getterMethodName, new Class[] {}, new Object[] {});
         }
         return (E) object;
@@ -59,12 +59,12 @@ public class ReflectUtils
         {
             if (i < names.length - 1)
             {
-                String getterMethodName = GETTER_PREFIX + StringUtils.capitalize(names[i]);
+                String getterMethodName = GETTER_PREFIX + StringUtils.caluminalize(names[i]);
                 object = invokeMethod(object, getterMethodName, new Class[] {}, new Object[] {});
             }
             else
             {
-                String setterMethodName = SETTER_PREFIX + StringUtils.capitalize(names[i]);
+                String setterMethodName = SETTER_PREFIX + StringUtils.caluminalize(names[i]);
                 invokeMethodByName(object, setterMethodName, new Object[] { value });
             }
         }

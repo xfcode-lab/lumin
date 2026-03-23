@@ -1,9 +1,9 @@
 <p align="center">
-	<img alt="logo" src="https://gitee.com/abocode-source/pit/raw/master/doc/images/logo.png">
+	<img alt="logo" src="https://gitee.com/abocode-source/lumin/raw/master/doc/images/logo.png">
 </p>
-<h4 align="center">pit-开源的标准化企业级系统开发平台</h4>
+<h4 align="center">lumin-开源的标准化企业级系统开发平台</h4>
 
-Pit是基于Java构建的标准化企业级开发平台，以「技术自主可控、开发规范高效」为核心目标，通过模块化架构设计和AI赋能，助力企业快速搭建高可靠、可扩展的业务系统，实现数字化转型的敏捷落地。
+lumin是基于Java构建的标准化企业级开发平台，以「技术自主可控、开发规范高效」为核心目标，通过模块化架构设计和AI赋能，助力企业快速搭建高可靠、可扩展的业务系统，实现数字化转型的敏捷落地。
 
 ### 技术全景图
 
@@ -66,11 +66,11 @@ Pit是基于Java构建的标准化企业级开发平台，以「技术自主可�
 
 * 移动版
 
-https://gitee.com/xfcode-source/pit-uniapp
+https://gitee.com/xfcode-source/lumin-uniapp
 
 * pc版本
 
-https://gitee.com/xfcode-source/pit-web
+https://gitee.com/xfcode-source/lumin-web
 
 ### 应用场景
 
@@ -106,7 +106,7 @@ https://gitee.com/xfcode-source/pit-web
 ### QQ交流群
 |  2群(140586555) | 
 | :------: | 
-| <img src="https://gitee.com/abocode-source/pit/raw/master/doc/images/qq01.jpg" width="200px">|
+| <img src="https://gitee.com/abocode-source/lumin/raw/master/doc/images/qq01.jpg" width="200px">|
 
 ### 结语
 

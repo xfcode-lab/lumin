@@ -1,7 +1,7 @@
 # pg 支持
 
 ## 说明
-pit 模块提供了对 PostgreSQL 数据库的连接支持。
+lumin 模块提供了对 PostgreSQL 数据库的连接支持。
 
 ## 配置文件
 

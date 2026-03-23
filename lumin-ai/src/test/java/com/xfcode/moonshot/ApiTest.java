@@ -7,13 +7,13 @@ import com.xfcode.ai.platform.MoonClient;
 import com.xfcode.ai.platform.bean.ChatMessageRole;
 import com.xfcode.ai.platform.bean.Model;
 import com.xfcode.ai.platform.bean.ModelsList;
-import org.junit.jupiter.api.Test;
+import org.junit.juluminer.api.Test;
 
 import java.io.IOException;
 import java.util.List;
 
 
-public class ApiTest extends BaseTest {
+public class Aluminest extends BaseTest {
 
     @Test
     void getModelList() {
@@ -34,12 +34,12 @@ public class ApiTest extends BaseTest {
 
     @Test
     void uploadFile() {
-        System.out.println(getPlatformClient().uploadFile(FileUtil.file("E:\\WorkSpace\\opensource\\pit\\pit-ai\\src\\test\\resources\\file\\form.png")));
+        System.out.println(getPlatformClient().uploadFile(FileUtil.file("E:\\WorkSpace\\opensource\\lumin\\lumin-ai\\src\\test\\resources\\file\\form.png")));
     }
 
     @Test
     void uploadFile2() {
-        System.out.println(getPlatformClient().uploadFile(FileUtil.file("E:\\WorkSpace\\opensource\\pit\\pit-ai\\src\\test\\resources\\file\\form.jpg")));
+        System.out.println(getPlatformClient().uploadFile(FileUtil.file("E:\\WorkSpace\\opensource\\lumin\\lumin-ai\\src\\test\\resources\\file\\form.jpg")));
     }
 
     @Test

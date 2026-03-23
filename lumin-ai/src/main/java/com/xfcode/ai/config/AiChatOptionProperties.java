@@ -8,11 +8,11 @@ import org.springframework.boot.context.properties.NestedConfigurationProperty;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
-@ConfigurationProperties(prefix = "spring.ai.pit")
+@ConfigurationProperties(prefix = "spring.ai.lumin")
 @Component
 @Data
 public class AiChatOptionProperties {
-    @Value("${spring.ai.pit.api-key}")
+    @Value("${spring.ai.lumin.api-key}")
     private String apiKey;
     private String baseUrl;
     @JsonProperty("model")

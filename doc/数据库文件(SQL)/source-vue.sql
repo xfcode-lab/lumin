@@ -4,7 +4,7 @@ Navicat MySQL Data Transfer
 Source Server         : 47.139.148.109
 Source Server Version : 50740
 Source Host           : 43.139.148.109:3306
-Source Database       : pit-test
+Source Database       : lumin-test
 
 Target Server Type    : MYSQL
 Target Server Version : 50740

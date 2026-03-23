@@ -5,16 +5,16 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.xfcode</groupId>
-    <artifactId>pit</artifactId>
+    <artifactId>lumin</artifactId>
     <version>4.0.0</version>
     <packaging>pom</packaging>
-    <name>pit</name>
+    <name>lumin</name>
     <url>https://jluj.com</url>
     <description>jluj</description>
 
     <properties>
-        <pit.version>4.0.0</pit.version>
-        <project.build.pitEncoding>UTF-8</project.build.pitEncoding>
+        <lumin.version>4.0.0</lumin.version>
+        <project.build.luminEncoding>UTF-8</project.build.luminEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <java.version>1.8</java.version>
         <maven-jar-plugin.version>3.1.1</maven-jar-plugin.version>
@@ -196,36 +196,36 @@
             <!-- 定时任务-->
             <dependency>
                 <groupId>com.xfcode</groupId>
-                <artifactId>pit-quartz</artifactId>
-                <version>${pit.version}</version>
+                <artifactId>lumin-quartz</artifactId>
+                <version>${lumin.version}</version>
             </dependency>
 
             <!-- 代码生成-->
             <dependency>
                 <groupId>com.xfcode</groupId>
-                <artifactId>pit-generator</artifactId>
-                <version>${pit.version}</version>
+                <artifactId>lumin-generator</artifactId>
+                <version>${lumin.version}</version>
             </dependency>
 
             <!-- 核心模块-->
             <dependency>
                 <groupId>com.xfcode</groupId>
-                <artifactId>pit-framework</artifactId>
-                <version>${pit.version}</version>
+                <artifactId>lumin-framework</artifactId>
+                <version>${lumin.version}</version>
             </dependency>
 
             <!-- 系统模块-->
             <dependency>
                 <groupId>com.xfcode</groupId>
-                <artifactId>pit-system</artifactId>
-                <version>${pit.version}</version>
+                <artifactId>lumin-system</artifactId>
+                <version>${lumin.version}</version>
             </dependency>
 
             <!-- 通用工具-->
             <dependency>
                 <groupId>com.xfcode</groupId>
-                <artifactId>pit-common</artifactId>
-                <version>${pit.version}</version>
+                <artifactId>lumin-common</artifactId>
+                <version>${lumin.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -240,7 +240,7 @@
                 <configuration>
                     <source>${java.version}</source>
                     <target>${java.version}</target>
-                    <encoding>${project.build.pitEncoding}</encoding>
+                    <encoding>${project.build.luminEncoding}</encoding>
                 </configuration>
             </plugin>
         </plugins>

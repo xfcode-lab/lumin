@@ -4608,7 +4608,7 @@ INSERT INTO "public"."sys_oper_log" VALUES (2, '角色管理', 2, 'com.xfcode.we
 ### Error updating database.  Cause: org.postgresql.util.PSQLException: ERROR: column "role_sort" is of type integer but expression is of type character varying
   建议：You will need to rewrite or cast the expression.
   位置：76
-### The error may exist in file [E:\WorkSpace\opensource\pit\pit-system\target\classes\mapper\system\SysRoleMapper.xml]
+### The error may exist in file [E:\WorkSpace\opensource\lumin\lumin-system\target\classes\mapper\system\SysRoleMapper.xml]
 ### The error may involve com.xfcode.system.mapper.SysRoleMapper.updateRole-Inline
 ### The error occurred while setting parameters
 ### SQL: update sys_role     SET role_name = ?,     role_key = ?,     role_sort = ?,     data_scope = ?,     menu_check_strictly = ?,     dept_check_strictly = ?,     status = ?,     remark = ?,     update_by = ?,     update_time = sysdate()     where role_id = ?
@@ -4622,7 +4622,7 @@ INSERT INTO "public"."sys_oper_log" VALUES (3, '角色管理', 2, 'com.xfcode.we
 ### Error updating database.  Cause: org.postgresql.util.PSQLException: ERROR: column "role_sort" is of type integer but expression is of type character varying
   建议：You will need to rewrite or cast the expression.
   位置：76
-### The error may exist in file [E:\WorkSpace\opensource\pit\pit-system\target\classes\mapper\system\SysRoleMapper.xml]
+### The error may exist in file [E:\WorkSpace\opensource\lumin\lumin-system\target\classes\mapper\system\SysRoleMapper.xml]
 ### The error may involve com.xfcode.system.mapper.SysRoleMapper.updateRole-Inline
 ### The error occurred while setting parameters
 ### SQL: update sys_role     SET role_name = ?,     role_key = ?,     role_sort = ?,     data_scope = ?,     menu_check_strictly = ?,     dept_check_strictly = ?,     status = ?,     remark = ?,     update_by = ?,     update_time = sysdate()     where role_id = ?
@@ -4636,7 +4636,7 @@ INSERT INTO "public"."sys_oper_log" VALUES (4, '角色管理', 2, 'com.xfcode.we
 ### Error updating database.  Cause: org.postgresql.util.PSQLException: ERROR: column "role_sort" is of type integer but expression is of type character varying
   建议：You will need to rewrite or cast the expression.
   位置：76
-### The error may exist in file [E:\WorkSpace\opensource\pit\pit-system\target\classes\mapper\system\SysRoleMapper.xml]
+### The error may exist in file [E:\WorkSpace\opensource\lumin\lumin-system\target\classes\mapper\system\SysRoleMapper.xml]
 ### The error may involve com.xfcode.system.mapper.SysRoleMapper.updateRole-Inline
 ### The error occurred while setting parameters
 ### SQL: update sys_role     SET role_name = ?,     role_key = ?,     role_sort = ?,     data_scope = ?,     menu_check_strictly = ?,     dept_check_strictly = ?,     status = ?,     remark = ?,     update_by = ?,     update_time = sysdate()     where role_id = ?
@@ -4650,7 +4650,7 @@ INSERT INTO "public"."sys_oper_log" VALUES (5, '菜单管理', 2, 'com.xfcode.we
 ### Error updating database.  Cause: org.postgresql.util.PSQLException: ERROR: column "is_frame" is of type integer but expression is of type character varying
   建议：You will need to rewrite or cast the expression.
   位置：125
-### The error may exist in file [E:\WorkSpace\opensource\pit\pit-system\target\classes\mapper\system\SysMenuMapper.xml]
+### The error may exist in file [E:\WorkSpace\opensource\lumin\lumin-system\target\classes\mapper\system\SysMenuMapper.xml]
 ### The error may involve com.xfcode.system.mapper.SysMenuMapper.updateMenu-Inline
 ### The error occurred while setting parameters
 ### SQL: update sys_menu    SET menu_name = ?,    parent_id = ?,    order_num = ?,    path = ?,        query = ?,    is_frame = ?,    is_cache = ?,    menu_type = ?,    visible = ?,    status = ?,    perms = ?,    icon = ?,        update_by = ?,    update_time = sysdate()    where menu_id = ?
@@ -4666,7 +4666,7 @@ INSERT INTO "public"."sys_oper_log" VALUES (6, '菜单管理', 2, 'com.xfcode.we
 ### Error updating database.  Cause: org.postgresql.util.PSQLException: ERROR: column "is_frame" is of type integer but expression is of type character varying
   建议：You will need to rewrite or cast the expression.
   位置：125
-### The error may exist in file [E:\WorkSpace\opensource\pit\pit-system\target\classes\mapper\system\SysMenuMapper.xml]
+### The error may exist in file [E:\WorkSpace\opensource\lumin\lumin-system\target\classes\mapper\system\SysMenuMapper.xml]
 ### The error may involve com.xfcode.system.mapper.SysMenuMapper.updateMenu-Inline
 ### The error occurred while setting parameters
 ### SQL: update sys_menu    SET menu_name = ?,    parent_id = ?,    order_num = ?,    path = ?,        query = ?,    is_frame = ?,    is_cache = ?,    menu_type = ?,    visible = ?,    status = ?,    perms = ?,    icon = ?,        update_by = ?,    update_time = sysdate()    where menu_id = ?
@@ -4680,7 +4680,7 @@ INSERT INTO "public"."sys_oper_log" VALUES (7, '菜单管理', 2, 'com.xfcode.we
 ### Error updating database.  Cause: org.postgresql.util.PSQLException: ERROR: column "is_frame" is of type integer but expression is of type character varying
   建议：You will need to rewrite or cast the expression.
   位置：125
-### The error may exist in file [E:\WorkSpace\opensource\pit\pit-system\target\classes\mapper\system\SysMenuMapper.xml]
+### The error may exist in file [E:\WorkSpace\opensource\lumin\lumin-system\target\classes\mapper\system\SysMenuMapper.xml]
 ### The error may involve com.xfcode.system.mapper.SysMenuMapper.updateMenu-Inline
 ### The error occurred while setting parameters
 ### SQL: update sys_menu    SET menu_name = ?,    parent_id = ?,    order_num = ?,    path = ?,        query = ?,    is_frame = ?,    is_cache = ?,    menu_type = ?,    visible = ?,    status = ?,    perms = ?,    icon = ?,        update_by = ?,    update_time = sysdate()    where menu_id = ?
@@ -4694,7 +4694,7 @@ INSERT INTO "public"."sys_oper_log" VALUES (8, '菜单管理', 2, 'com.xfcode.we
 ### Error updating database.  Cause: org.postgresql.util.PSQLException: ERROR: column "is_cache" is of type integer but expression is of type character varying
   建议：You will need to rewrite or cast the expression.
   位置：143
-### The error may exist in file [E:\WorkSpace\opensource\pit\pit-system\target\classes\mapper\system\SysMenuMapper.xml]
+### The error may exist in file [E:\WorkSpace\opensource\lumin\lumin-system\target\classes\mapper\system\SysMenuMapper.xml]
 ### The error may involve com.xfcode.system.mapper.SysMenuMapper.updateMenu-Inline
 ### The error occurred while setting parameters
 ### SQL: update sys_menu    SET menu_name = ?,    parent_id = ?,    order_num = ?,    path = ?,        query = ?,    is_frame = ?,    is_cache = ?,    menu_type = ?,    visible = ?,    status = ?,    perms = ?,    icon = ?,        update_by = ?,    update_time = sysdate()    where menu_id = ?
@@ -4708,7 +4708,7 @@ INSERT INTO "public"."sys_oper_log" VALUES (9, '菜单管理', 2, 'com.xfcode.we
 ### Error updating database.  Cause: org.postgresql.util.PSQLException: ERROR: column "status" is of type smallint but expression is of type character varying
   建议：You will need to rewrite or cast the expression.
   位置：195
-### The error may exist in file [E:\WorkSpace\opensource\pit\pit-system\target\classes\mapper\system\SysMenuMapper.xml]
+### The error may exist in file [E:\WorkSpace\opensource\lumin\lumin-system\target\classes\mapper\system\SysMenuMapper.xml]
 ### The error may involve com.xfcode.system.mapper.SysMenuMapper.updateMenu-Inline
 ### The error occurred while setting parameters
 ### SQL: update sys_menu    SET menu_name = ?,    parent_id = ?,    order_num = ?,    path = ?,        query = ?,    is_frame = ?,    is_cache = ?,    menu_type = ?,    visible = ?,    status = ?,    perms = ?,    icon = ?,        update_by = ?,    update_time = sysdate()    where menu_id = ?
@@ -4723,7 +4723,7 @@ INSERT INTO "public"."sys_oper_log" VALUES (11, '部门管理', 2, 'com.xfcode.w
 ### Error updating database.  Cause: org.postgresql.util.PSQLException: ERROR: column "order_num" is of type integer but expression is of type character varying
   建议：You will need to rewrite or cast the expression.
   位置：77
-### The error may exist in file [E:\WorkSpace\opensource\pit\pit-system\target\classes\mapper\system\SysDeptMapper.xml]
+### The error may exist in file [E:\WorkSpace\opensource\lumin\lumin-system\target\classes\mapper\system\SysDeptMapper.xml]
 ### The error may involve com.xfcode.system.mapper.SysDeptMapper.updateDept-Inline
 ### The error occurred while setting parameters
 ### SQL: update sys_dept     SET dept_name = ?,     ancestors = ?,     order_num = ?,     leader = ?,     phone = ?,     email = ?,     status = ?,     update_by = ?,     update_time = sysdate()     where dept_id = ?
@@ -4739,7 +4739,7 @@ INSERT INTO "public"."sys_oper_log" VALUES (14, '角色管理', 2, 'com.xfcode.w
 ### Error updating database.  Cause: org.postgresql.util.PSQLException: ERROR: column "role_sort" is of type integer but expression is of type character varying
   建议：You will need to rewrite or cast the expression.
   位置：76
-### The error may exist in file [E:\WorkSpace\opensource\pit\pit-system\target\classes\mapper\system\SysRoleMapper.xml]
+### The error may exist in file [E:\WorkSpace\opensource\lumin\lumin-system\target\classes\mapper\system\SysRoleMapper.xml]
 ### The error may involve com.xfcode.system.mapper.SysRoleMapper.updateRole-Inline
 ### The error occurred while setting parameters
 ### SQL: update sys_role     SET role_name = ?,     role_key = ?,     role_sort = ?,     data_scope = ?,     menu_check_strictly = ?,     dept_check_strictly = ?,     status = ?,     remark = ?,     update_by = ?,     update_time = sysdate()     where role_id = ?
@@ -4758,7 +4758,7 @@ INSERT INTO "public"."sys_oper_log" VALUES (20, '岗位管理', 2, 'com.xfcode.w
 ### Error updating database.  Cause: org.postgresql.util.PSQLException: ERROR: column "post_sort" is of type integer but expression is of type character varying
   建议：You will need to rewrite or cast the expression.
   位置：77
-### The error may exist in file [E:\WorkSpace\opensource\pit\pit-system\target\classes\mapper\system\SysPostMapper.xml]
+### The error may exist in file [E:\WorkSpace\opensource\lumin\lumin-system\target\classes\mapper\system\SysPostMapper.xml]
 ### The error may involve com.xfcode.system.mapper.SysPostMapper.updatePost-Inline
 ### The error occurred while setting parameters
 ### SQL: update sys_post     SET post_code = ?,     post_name = ?,     post_sort = ?,     status = ?,     remark = ?,     update_by = ?,     update_time = sysdate()     where post_id = ?
@@ -34964,8 +34964,8 @@ CREATE TABLE "public"."ts_company" (
   "company_name" varchar(255) COLLATE "pg_catalog"."default" NOT NULL,
   "operational_status" varchar(50) COLLATE "pg_catalog"."default",
   "legal_representative" varchar(100) COLLATE "pg_catalog"."default",
-  "registered_capital" varchar(20) COLLATE "pg_catalog"."default",
-  "paid_capital" varchar(20) COLLATE "pg_catalog"."default",
+  "registered_caluminal" varchar(20) COLLATE "pg_catalog"."default",
+  "paid_caluminal" varchar(20) COLLATE "pg_catalog"."default",
   "foundation_date" varchar(20) COLLATE "pg_catalog"."default",
   "approval_date" varchar(20) COLLATE "pg_catalog"."default",
   "business_duration" varchar(100) COLLATE "pg_catalog"."default",
@@ -34994,7 +34994,7 @@ CREATE TABLE "public"."ts_company" (
 COMMENT ON COLUMN "public"."ts_company"."company_name" IS '公司或企业的正式名称';
 COMMENT ON COLUMN "public"."ts_company"."operational_status" IS '当前的经营状态，如“存续”、“注销”等';
 COMMENT ON COLUMN "public"."ts_company"."legal_representative" IS '公司的法定负责人姓名';
-COMMENT ON COLUMN "public"."ts_company"."registered_capital" IS '公司注册时声明的资本总额';
+COMMENT ON COLUMN "public"."ts_company"."registered_caluminal" IS '公司注册时声明的资本总额';
 COMMENT ON COLUMN "public"."ts_company"."paid_capital" IS '公司实际缴纳的资本额';
 COMMENT ON COLUMN "public"."ts_company"."foundation_date" IS '公司成立的日期';
 COMMENT ON COLUMN "public"."ts_company"."approval_date" IS '公司核准的日期，通常为工商部门核发的日期';

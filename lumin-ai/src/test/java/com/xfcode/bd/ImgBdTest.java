@@ -16,7 +16,7 @@ public class ImgBdTest {
     @Test
     public void testHttpCaller() throws IOException {
         BdHttpCaller bdHttpCaller = new BdHttpCaller(API_KEY, SECRET_KEY);
-        String path="E:\\WorkSpace\\opensource\\pit\\pit-ai\\src\\test\\resources\\file\\apple8.jpg";
+        String path="E:\\WorkSpace\\opensource\\lumin\\lumin-ai\\src\\test\\resources\\file\\apple8.jpg";
         String res = bdHttpCaller.getImgText(bdHttpCaller.getFileContentAsBase64(path,true));
         log.info("res:{}",res);
     }
@@ -24,7 +24,7 @@ public class ImgBdTest {
     @Test
     public void testImages() throws IOException {
         BdClient bdClient = new BdClient(API_KEY, SECRET_KEY);
-        String path="E:\\WorkSpace\\opensource\\pit\\pit-ai\\src\\test\\resources\\file\\apple8.jpg";
+        String path="E:\\WorkSpace\\opensource\\lumin\\lumin-ai\\src\\test\\resources\\file\\apple8.jpg";
         String res = bdClient.getImgNamed(path);
         log.info("res:{}",res);
     }

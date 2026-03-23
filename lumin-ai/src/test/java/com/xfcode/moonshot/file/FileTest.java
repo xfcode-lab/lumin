@@ -1,7 +1,7 @@
 package com.xfcode.moonshot.file;
 import com.xfcode.moonshot.BaseTest;
 import com.xfcode.ai.platform.ext.FileReader;
-import org.junit.jupiter.api.Test;
+import org.junit.juluminer.api.Test;
 
 public class FileTest extends BaseTest {
     @Test

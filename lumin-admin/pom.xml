@@ -3,13 +3,13 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
-        <artifactId>pit</artifactId>
+        <artifactId>lumin</artifactId>
         <groupId>com.xfcode</groupId>
         <version>4.0.0</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
     <packaging>jar</packaging>
-    <artifactId>pit-admin</artifactId>
+    <artifactId>lumin-admin</artifactId>
 
     <description>
         web服务入口
@@ -68,37 +68,37 @@
         <!-- 核心模块-->
         <dependency>
             <groupId>com.xfcode</groupId>
-            <artifactId>pit-framework</artifactId>
+            <artifactId>lumin-framework</artifactId>
         </dependency>
 
         <!-- 定时任务-->
         <dependency>
             <groupId>com.xfcode</groupId>
-            <artifactId>pit-quartz</artifactId>
+            <artifactId>lumin-quartz</artifactId>
         </dependency>
 
         <!-- 代码生成-->
         <dependency>
             <groupId>com.xfcode</groupId>
-            <artifactId>pit-generator</artifactId>
+            <artifactId>lumin-generator</artifactId>
         </dependency>
 
         <!-- 流程-->
         <dependency>
             <groupId>com.xfcode</groupId>
-            <artifactId>pit-flowable</artifactId>
+            <artifactId>lumin-flowable</artifactId>
             <version>${source.version}</version>
         </dependency>
         <!-- 知识库-->
         <dependency>
             <groupId>com.xfcode</groupId>
-            <artifactId>pit-kb</artifactId>
+            <artifactId>lumin-kb</artifactId>
             <version>${source.version}</version>
         </dependency>
         <!-- 知识库-->
         <dependency>
             <groupId>com.xfcode</groupId>
-            <artifactId>pit-ai</artifactId>
+            <artifactId>lumin-ai</artifactId>
             <version>${source.version}</version>
         </dependency>
     </dependencies>

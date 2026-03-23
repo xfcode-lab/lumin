@@ -3,7 +3,7 @@ package com.xfcode.moonshot;
 import com.xfcode.ai.platform.bean.ChatCompletionMessage;
 import com.xfcode.ai.platform.bean.ChatMessageRole;
 import com.xfcode.ai.sdk.ChatModelClient;
-import org.junit.jupiter.api.Test;
+import org.junit.juluminer.api.Test;
 
 public class TestCaseTest extends BaseTest {
     @Test
