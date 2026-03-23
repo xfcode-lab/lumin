@@ -1,5 +1,5 @@
 <p align="center">
-	<img alt="logo" src="https://gitee.com/abocode-source/lumin/raw/master/doc/images/logo.png">
+	<img alt="logo" src="https://gitee.com/xfcode-source/lumin/blob/master/doc/images/logo.png">
 </p>
 <h4 align="center">lumin-开源的标准化企业级系统开发平台</h4>
 <h4 align="center">"呦呦鹿鸣，食野之苹。我有嘉宾，鼓瑟吹笙"</h4>
