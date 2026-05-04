@@ -47,6 +47,7 @@
         <module>lumin-flowable</module>
         <module>lumin-ai</module>
         <module>lumin-kb</module>
+        <module>lumin-infrastructure</module>
     </modules>
 
     <dependencies>
