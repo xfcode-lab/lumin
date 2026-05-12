@@ -91,6 +91,52 @@ https://gitee.com/xfcode-source/lumin-web
 
 👉 [点击查看 LuminPro 详细介绍](lumin-pro.md)
 
+### 💡 选型建议
+
+- **Lumin (开源版)**：适合需要标准化后台管理框架、侧重内部行政管理或拥有较强研发团队进行二次开发的项目。
+- **LuminPro (企业版)**：适合需要快速落地复杂商业业务（如电商、CRM、物流）、涉及多场景协同或需要构建 SaaS 平台的企业。
+
+📝 [查看完整版本对比与选型指南](VERSION_COMPARISON.md)
+
+
+### 项目结构
+
+```
+lumin/
+├── lumin-admin             # 主应用启动模块
+├── lumin-common            # 通用工具与核心组件
+├── lumin-framework         # 框架核心（安全、数据源、切面等）
+├── lumin-system            # 系统管理模块（用户、角色、菜单等）
+├── lumin-quartz            # 定时任务模块
+├── lumin-generator         # 代码生成器模块
+├── lumin-flowable          # 工作流引擎模块
+├── lumin-ai                # AI 智能服务模块
+├── lumin-kb                # 知识库模块
+├── lumin-infrastructure    # 基础设施层（OSS、短信等）
+└── doc                     # 数据库脚本与配置文件
+```
+
+### 快速开始
+
+#### 环境要求
+- JDK >= 1.8 (推荐 JDK 17/21)
+- Maven >= 3.6
+- MySQL >= 5.7 或 PostgreSQL >= 13
+- Redis >= 6.0
+- Node.js >= 16 (前端开发)
+
+#### 后端启动
+1. 创建数据库 `lumin` 并执行 `doc/数据库文件(SQL)/flowable_6.7.2_mysql.sql` 和 `doc/数据库文件(SQL)/source-vue.sql`
+2. 修改 `lumin-admin/src/main/resources/application.yml` 中的数据库和 Redis 配置
+3. 运行 `LuminAdminApplication.java` 启动后端服务
+
+#### 前端启动
+1. 进入前端项目目录（见下方前端地址）
+2. 执行 `npm install` 安装依赖
+3. 执行 `npm run dev` 启动开发服务器
+
+---
+
 ### 应用场景
 
 #### 企业管理系统（ERP）
