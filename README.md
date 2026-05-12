@@ -85,6 +85,12 @@ https://gitee.com/xfcode-source/lumin-uniapp
 
 https://gitee.com/xfcode-source/lumin-web
 
+### LuminPro 商业增强版
+
+**LuminPro** 是 Lumin 的企业级商业增强版本，深度融合 CRM、电商、物流等核心业务模块，助力企业实现数字化转型与商业价值最大化。
+
+👉 [点击查看 LuminPro 详细介绍](lumin-pro.md)
+
 ### 应用场景
 
 #### 企业管理系统（ERP）
@@ -119,7 +125,7 @@ https://gitee.com/xfcode-source/lumin-web
 ### QQ交流群
 |  2群(140586555) | 
 | :------: | 
-| <img src="https://gitee.com/abocode-source/lumin/raw/master/doc/images/qq01.jpg" width="200px">|
+| <img src="doc/images/qq01.jpg" width="200px">|
 
 ### 结语
 
